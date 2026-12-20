@@ -1,0 +1,3350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="copper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trackrly</title>
+
+  <!-- Typography: DM Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Dependencies -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* ============================================================
+       TRACKRLY DESIGN SYSTEM
+       Theme: Dusk Slate (Dark) & Warm Linen (Light)
+       Easing: cubic-bezier(0.22, 1, 0.36, 1)
+       ============================================================ */
+
+    :root {
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --r-sm: 6px;
+      --r-md: 8px;
+      --r-lg: 12px;
+      --r-xl: 16px;
+
+      --density-pad: 20px;
+      --row-h: 44px;
+    }
+
+    [data-density="compact"] {
+      --density-pad: 16px;
+      --row-h: 36px;
+    }
+
+    /* Dark Theme — Dusk Slate (Balanced Mid-Deep Blue-Slate Ramp) */
+    [data-theme="dark"] {
+      --bg-sidebar: #1f232b;
+      --bg-page: #252a34;
+      --bg-surface: #2d333f;
+      --bg-raised: #353c49;
+      --bg-hover: #3d4554;
+      --bg-input: #21252e;
+      --border: rgba(232, 236, 244, 0.10);
+      --border-strong: rgba(232, 236, 244, 0.18);
+      --text-primary: #eef1f6;
+      --text-secondary: #bcc4d2;
+      --text-muted: #919bad;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+      --shadow-float: 0 14px 36px rgba(10, 12, 18, 0.42);
+      --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+      --sem-pos: #52ba8c;
+      --sem-pos-soft: rgba(82, 186, 140, 0.14);
+      --sem-neg: #e07272;
+      --sem-neg-soft: rgba(224, 114, 114, 0.14);
+      --sem-warn: #e0a64b;
+      --sem-warn-soft: rgba(224, 166, 75, 0.14);
+      --sem-info: #70a0d6;
+      --sem-info-soft: rgba(112, 160, 214, 0.14);
+
+      --chart-grid: rgba(232, 236, 244, 0.08);
+      --chart-bar-muted: #454d5e;
+      --chart-tick: #9aa4b6;
+      --scrim: rgba(15, 18, 25, 0.62);
+      --dot-grid: rgba(232, 236, 244, 0.06);
+
+      --btn-primary-bg: #eef1f6;
+      --btn-primary-hover: #ffffff;
+      --btn-primary-fg: #1f232b;
+    }
+
+    /* Light Theme — Warm Linen (Soft Low-Glare Stone Ramp) */
+    [data-theme="light"] {
+      --bg-sidebar: #dcd7cd;
+      --bg-page: #e6e2d9;
+      --bg-surface: #eeebe4;
+      --bg-raised: #e0dbd1;
+      --bg-hover: #d6d0c4;
+      --bg-input: #f4f2ec;
+      --border: rgba(38, 34, 28, 0.11);
+      --border-strong: rgba(38, 34, 28, 0.19);
+      --text-primary: #23201b;
+      --text-secondary: #4d473e;
+      --text-muted: #696257;
+      --shadow-sm: 0 1px 3px rgba(38, 34, 28, 0.06);
+      --shadow-float: 0 12px 30px rgba(38, 34, 28, 0.14);
+      --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+      --sem-pos: #1f744f;
+      --sem-pos-soft: rgba(31, 116, 79, 0.12);
+      --sem-neg: #a83232;
+      --sem-neg-soft: rgba(168, 50, 50, 0.12);
+      --sem-warn: #8f580e;
+      --sem-warn-soft: rgba(143, 88, 14, 0.12);
+      --sem-info: #285a8e;
+      --sem-info-soft: rgba(40, 90, 142, 0.12);
+
+      --chart-grid: rgba(38, 34, 28, 0.09);
+      --chart-bar-muted: #c9c2b5;
+      --chart-tick: #60594f;
+      --scrim: rgba(38, 34, 28, 0.42);
+      --dot-grid: rgba(38, 34, 28, 0.06);
+
+      --btn-primary-bg: #2b2721;
+      --btn-primary-hover: #3d372f;
+      --btn-primary-fg: #f4f2ec;
+    }
+
+    /* Curated Accent Palettes */
+    [data-theme="dark"][data-accent="copper"] {
+      --accent: #d98e3b;
+      --accent-hover: #e4a152;
+      --accent-fg: #141210;
+      --accent-soft: rgba(217, 142, 59, 0.13);
+      --accent-border: rgba(217, 142, 59, 0.28);
+    }
+    [data-theme="light"][data-accent="copper"] {
+      --accent: #a65c14;
+      --accent-hover: #8c4c0e;
+      --accent-fg: #fdfcfa;
+      --accent-soft: rgba(166, 92, 20, 0.10);
+      --accent-border: rgba(166, 92, 20, 0.26);
+    }
+
+    [data-theme="dark"][data-accent="sage"] {
+      --accent: #52a67d;
+      --accent-hover: #64b88f;
+      --accent-fg: #0e1612;
+      --accent-soft: rgba(82, 166, 125, 0.13);
+      --accent-border: rgba(82, 166, 125, 0.28);
+    }
+    [data-theme="light"][data-accent="sage"] {
+      --accent: #27724f;
+      --accent-hover: #1f5c40;
+      --accent-fg: #fdfcfa;
+      --accent-soft: rgba(39, 114, 79, 0.10);
+      --accent-border: rgba(39, 114, 79, 0.25);
+    }
+
+    [data-theme="dark"][data-accent="cobalt"] {
+      --accent: #5c92cc;
+      --accent-hover: #71a3d8;
+      --accent-fg: #0c131a;
+      --accent-soft: rgba(92, 146, 204, 0.13);
+      --accent-border: rgba(92, 146, 204, 0.28);
+    }
+    [data-theme="light"][data-accent="cobalt"] {
+      --accent: #275e96;
+      --accent-hover: #1f4c7a;
+      --accent-fg: #fdfcfa;
+      --accent-soft: rgba(39, 94, 150, 0.10);
+      --accent-border: rgba(39, 94, 150, 0.25);
+    }
+
+    [data-theme="dark"][data-accent="terracotta"] {
+      --accent: #cf6e58;
+      --accent-hover: #db806b;
+      --accent-fg: #180f0d;
+      --accent-soft: rgba(207, 110, 88, 0.13);
+      --accent-border: rgba(207, 110, 88, 0.28);
+    }
+    [data-theme="light"][data-accent="terracotta"] {
+      --accent: #a6432e;
+      --accent-hover: #8a3624;
+      --accent-fg: #fdfcfa;
+      --accent-soft: rgba(166, 67, 46, 0.10);
+      --accent-border: rgba(166, 67, 46, 0.25);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 220ms var(--ease), color 220ms var(--ease);
+    }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* Surfaces */
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 220ms var(--ease), border-color 160ms var(--ease);
+    }
+    .surface-interactive:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-raised);
+    }
+
+    /* Inputs & Controls */
+    .field {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 8px 12px;
+      transition: border-color 150ms var(--ease), background-color 200ms var(--ease);
+    }
+    .field::placeholder { color: var(--text-muted); }
+    .field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    select.field-select {
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%) !important;
+      background-position: calc(100% - 14px) calc(50% + 1px), calc(100% - 9px) calc(50% + 1px) !important;
+      background-size: 5px 5px, 5px 5px !important;
+      background-repeat: no-repeat !important;
+      padding-right: 28px;
+      cursor: pointer;
+    }
+    select.field-select::-ms-expand { display: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--r-md);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:active { transform: scale(0.975); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: 12px; border-radius: var(--r-md); }
+    .btn-icon { width: 32px; height: 32px; padding: 0; border-radius: var(--r-md); }
+
+    .btn-primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      box-shadow: var(--top-highlight);
+    }
+    .btn-primary:hover { background-color: var(--btn-primary-hover); }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-accent:hover { background-color: var(--accent-hover); }
+
+    .btn-secondary {
+      background-color: var(--bg-raised);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background-color: var(--bg-hover); border-color: var(--border-strong); }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover { background-color: var(--bg-raised); color: var(--text-primary); }
+
+    .btn-danger {
+      background-color: var(--sem-neg-soft);
+      color: var(--sem-neg);
+      border-color: transparent;
+    }
+    .btn-danger:hover { border-color: var(--sem-neg); }
+
+    /* Keycap */
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border);
+      line-height: 1;
+    }
+
+    /* Sidebar */
+    #sidebar {
+      width: 248px;
+      min-width: 248px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      transition: width 220ms var(--ease), min-width 220ms var(--ease), background-color 220ms var(--ease);
+    }
+    #sidebar.collapsed { width: 68px; min-width: 68px; }
+    #sidebar.collapsed .nav-label,
+    #sidebar.collapsed .sidebar-hide-collapsed { display: none; }
+    #sidebar.collapsed .nav-item { justify-content: center; padding: 0; }
+    #sidebar.collapsed .sidebar-brand-row { justify-content: center; padding-left: 0; padding-right: 0; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--r-md);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 400;
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .nav-item:hover {
+      background-color: var(--bg-raised);
+      color: var(--text-primary);
+    }
+    .nav-item.active {
+      background-color: var(--bg-raised);
+      color: var(--text-primary);
+      font-weight: 500;
+      border-color: var(--border);
+      box-shadow: var(--top-highlight);
+    }
+    .nav-item.active .nav-icon { color: var(--accent); }
+    .nav-icon { width: 16px; height: 16px; stroke-width: 1.5; flex-shrink: 0; color: var(--text-muted); transition: color 140ms var(--ease); }
+
+    /* Lucide default discipline */
+    i[data-lucide], svg.lucide {
+      stroke-width: 1.5;
+    }
+
+    /* Segmented Tabs */
+    .seg-group {
+      display: inline-flex;
+      padding: 4px;
+      gap: 2px;
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+    }
+    .seg-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm), var(--top-highlight);
+    }
+
+    /* Custom Checkbox with draw micro-interaction */
+    .check-box {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      color: transparent;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease), color 150ms var(--ease);
+    }
+    .check-box:hover { border-color: var(--accent); }
+    .check-box:active { transform: scale(0.9); }
+    .check-box.checked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    /* Toggle Switch */
+    .switch-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 36px;
+      height: 20px;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-raised);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+      flex-shrink: 0;
+    }
+    .switch-track[aria-checked="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+    .switch-knob {
+      width: 14px;
+      height: 14px;
+      border-radius: 7px;
+      background-color: var(--text-primary);
+      transform: translateX(0);
+      transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .switch-track[aria-checked="true"] .switch-knob {
+      transform: translateX(16px);
+      background-color: var(--accent-fg);
+    }
+
+    /* Status Dots & Quiet Tags */
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .tag-accent {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .tag-pos { color: var(--sem-pos); background-color: var(--sem-pos-soft); border-color: transparent; }
+    .tag-warn { color: var(--sem-warn); background-color: var(--sem-warn-soft); border-color: transparent; }
+    .tag-neg { color: var(--sem-neg); background-color: var(--sem-neg-soft); border-color: transparent; }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background-color: var(--bg-raised);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 3px;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transition: width 360ms var(--ease), background-color 200ms var(--ease);
+    }
+
+    /* Pomodoro SVG Ring */
+    .pomo-ring-progress {
+      transition: stroke-dashoffset 450ms var(--ease), stroke 220ms var(--ease);
+    }
+    .pomo-backdrop {
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .chronometer-orbit {
+      transform-origin: center;
+      transition: opacity 300ms var(--ease);
+    }
+    .chronometer-orbit.running {
+      animation: orbitSweep 60s linear infinite;
+    }
+    @keyframes orbitSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Subtle Ambient Motion for Theme Preview Card in Settings */
+    .preview-stage {
+      position: relative;
+      overflow: hidden;
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .preview-sweep {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .preview-sweep::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -30%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+      transform: rotate(18deg) translateX(-100%);
+      animation: deskLight 9s var(--ease) infinite;
+      opacity: 0.7;
+    }
+    @keyframes deskLight {
+      0%, 70%, 100% { transform: rotate(18deg) translateX(-120%); }
+      35% { transform: rotate(18deg) translateX(280%); }
+    }
+
+    /* Entrance Animation (one curve, small rise, quick) */
+    .view-enter {
+      animation: viewFadeRise 280ms var(--ease) both;
+    }
+    @keyframes viewFadeRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-1 { animation-delay: 0ms; }
+    .stagger-2 { animation-delay: 40ms; }
+    .stagger-3 { animation-delay: 80ms; }
+    .stagger-4 { animation-delay: 120ms; }
+
+    /* Respect reduced motion (OS + in-app preference) */
+    [data-motion="reduced"] *,
+    [data-motion="reduced"] *::before,
+    [data-motion="reduced"] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Timetable Grid */
+    .tt-time-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      height: 36px;
+      padding-right: 10px;
+      padding-top: 2px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      border-right: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .tt-slot {
+      height: 36px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 120ms var(--ease);
+    }
+    .tt-slot:hover { background-color: var(--accent-soft); }
+    .tt-slot.hour-line { border-bottom-color: var(--border-strong); }
+    .tt-block {
+      position: absolute;
+      border-radius: 6px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: var(--shadow-sm);
+      transition: transform 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .tt-block:hover {
+      z-index: 20;
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 1;
+      transition: opacity 180ms var(--ease);
+    }
+    .modal-overlay.hidden { display: none; }
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-float);
+      padding: 24px;
+      animation: modalIn 200ms var(--ease) both;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Toasts */
+    #toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 240px;
+      max-width: 360px;
+      padding: 12px 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-float);
+      color: var(--text-primary);
+      font-size: 13px;
+      animation: toastIn 220ms var(--ease) both;
+    }
+    .toast-item.out {
+      animation: toastOut 180ms var(--ease) forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(6px); }
+    }
+
+    /* Theme transition ripple */
+    .theme-badge-btn {
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 120ms var(--ease);
+    }
+    .theme-badge-btn:active { transform: scale(0.985); }
+    .theme-badge-btn.selected {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* Analytics ring */
+    .analytics-ring-progress {
+      transition: stroke-dashoffset 600ms var(--ease), stroke 220ms var(--ease);
+    }
+
+    /* Table rows */
+    .data-row {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 120ms var(--ease);
+    }
+    .data-row:hover { background-color: var(--bg-raised); }
+    .data-row:last-child { border-bottom: none; }
+
+    /* Mobile sidebar drawer */
+    @media (max-width: 1023px) {
+      #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 220ms var(--ease);
+      }
+      #sidebar.mobile-open { transform: translateX(0); }
+      #mobile-backdrop.open { display: block; }
+    }
+    #mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: var(--scrim);
+    }
+
+    /* Accent swatch ring */
+    .swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg-raised);
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .swatch-btn:hover { border-color: var(--border-strong); }
+    .swatch-btn.selected {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+    .main-column {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .topbar {
+      height: 60px;
+      min-height: 60px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-page);
+      transition: background-color 220ms var(--ease);
+    }
+    .workspace {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px 40px;
+    }
+    .workspace-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    @media (max-width: 767px) {
+      .topbar { padding: 0 16px; }
+      .workspace { padding: 16px 16px 32px; }
+    }
+    .tab-view.hidden { display: none; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="toast-container" aria-live="polite"></div>
+  <div id="mobile-backdrop" onclick="closeMobileSidebar()"></div>
+
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="h-screen flex flex-col shrink-0">
+      <!-- Brand Header -->
+      <div class="sidebar-brand-row h-[60px] px-4 flex items-center justify-between border-b border-[var(--border)] shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Flat geometric Trackrly bookmark-aperture mark -->
+          <div class="w-7 h-7 rounded-[7px] flex items-center justify-center shrink-0" style="background-color: var(--accent); color: var(--accent-fg);">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 2.5H13V13.5L8 10.4L3 13.5V2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M6 6.2L7.4 7.6L10.2 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="nav-label text-[16px] font-semibold tracking-tight truncate" style="color: var(--text-primary);">Trackrly</span>
+        </div>
+        <button onclick="toggleSidebar()" class="sidebar-hide-collapsed btn btn-ghost btn-icon hidden lg:inline-flex" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col">
+        <div class="sidebar-hide-collapsed px-3 pb-2 text-[12px] font-medium" style="color: var(--text-muted);">Workspace</div>
+        <div class="flex flex-col gap-1">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-item active">
+            <i data-lucide="layout-dashboard" class="nav-icon"></i>
+            <span class="nav-label truncate">Overview</span>
+          </button>
+          <button onclick="switchTab('tasks')" data-tab="tasks" class="nav-item">
+            <i data-lucide="check-square" class="nav-icon"></i>
+            <span class="nav-label truncate flex-1 text-left">Tasks</span>
+            <span id="sidebar-pending-count" class="nav-label font-mono-num text-[11px]" style="color: var(--text-muted);">6</span>
+          </button>
+          <button onclick="switchTab('timetable')" data-tab="timetable" class="nav-item">
+            <i data-lucide="calendar-days" class="nav-icon"></i>
+            <span class="nav-label truncate">Timetable</span>
+          </button>
+          <button onclick="switchTab('examprep')" data-tab="examprep" class="nav-item">
+            <i data-lucide="book-open" class="nav-icon"></i>
+            <span class="nav-label truncate">Exam prep</span>
+          </button>
+          <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-item">
+            <i data-lucide="bar-chart-3" class="nav-icon"></i>
+            <span class="nav-label truncate">Analytics</span>
+          </button>
+        </div>
+
+        <div class="sidebar-hide-collapsed px-3 pt-6 pb-2 text-[12px] font-medium" style="color: var(--text-muted);">System</div>
+        <div class="flex flex-col gap-1">
+          <button onclick="switchTab('settings')" data-tab="settings" class="nav-item">
+            <i data-lucide="settings" class="nav-icon"></i>
+            <span class="nav-label truncate">Settings</span>
+          </button>
+          <button onclick="cycleThemeQuick()" class="nav-item" id="quick-theme-btn">
+            <i data-lucide="sun-moon" class="nav-icon" id="quick-theme-icon"></i>
+            <span class="nav-label truncate" id="quick-theme-label">Light theme</span>
+          </button>
+        </div>
+
+        <div class="mt-auto pt-4">
+          <button onclick="toggleSidebar()" id="sidebar-expand-btn" class="nav-item hidden" title="Expand sidebar" aria-label="Expand sidebar">
+            <i data-lucide="panel-left-open" class="nav-icon"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Progress Profile Footer -->
+      <div class="p-3 border-t border-[var(--border)] shrink-0">
+        <div class="sidebar-hide-collapsed p-3 rounded-[10px]" style="background-color: var(--bg-surface); border: 1px solid var(--border);">
+          <div class="flex items-center gap-2.5">
+            <div id="sidebar-avatar" class="w-8 h-8 rounded-[8px] flex items-center justify-center font-mono-num text-[12px] font-medium shrink-0" style="background-color: var(--bg-raised); border: 1px solid var(--border); color: var(--text-primary);">RB</div>
+            <div class="min-w-0 flex-1">
+              <div id="sidebar-user-name" class="text-[13px] font-medium truncate" style="color: var(--text-primary);">Rudra</div>
+              <div class="text-[12px] truncate flex items-center gap-1.5" style="color: var(--text-muted);">
+                <span id="sidebar-level-badge" class="font-mono-num">Lvl 4</span>
+                <span>&middot;</span>
+                <span id="sidebar-streak-text" class="font-mono-num">7d streak</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span id="sidebar-level-title" style="color: var(--text-secondary);">Diligent scholar</span>
+              <span id="sidebar-xp-text" class="font-mono-num" style="color: var(--text-muted);">1,240 / 1,600</span>
+            </div>
+            <div class="prog-track">
+              <div id="sidebar-xp-fill" class="prog-fill" style="width: 48%;"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Collapsed compact indicator -->
+        <div id="collapsed-profile-pill" class="hidden flex-col items-center gap-1.5 py-1">
+          <div id="collapsed-lvl-badge" class="w-8 h-8 rounded-[8px] flex items-center justify-center font-mono-num text-[12px] font-medium" style="background-color: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);">4</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="main-column">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="openMobileSidebar()" class="btn btn-ghost btn-icon lg:hidden" aria-label="Open menu">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <div class="flex items-baseline gap-3 min-w-0">
+            <h1 id="header-page-title" class="text-[16px] font-medium tracking-tight truncate" style="color: var(--text-primary);">Overview</h1>
+            <span id="header-date-meta" class="hidden sm:inline text-[13px] truncate" style="color: var(--text-muted);"></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden md:flex items-center gap-2 pr-2 mr-1 border-r border-[var(--border)]">
+            <span class="font-mono-num text-[12px]" style="color: var(--text-secondary);" id="header-xp-badge">1,240 XP</span>
+            <span class="text-[12px]" style="color: var(--text-muted);">&middot;</span>
+            <span class="font-mono-num text-[12px] flex items-center gap-1" style="color: var(--text-secondary);">
+              <span class="dot" style="background-color: var(--accent);"></span>
+              <span id="header-streak-badge">7d streak</span>
+            </span>
+          </div>
+          <button onclick="openTaskModal()" class="btn btn-primary btn-sm">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>New task</span>
+            <span class="kbd hidden sm:inline-flex ml-0.5" style="background: rgba(128,128,128,0.16); border-color: transparent; color: inherit;">N</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Scroll Area -->
+      <main class="workspace">
+        <div class="workspace-inner">
+
+          <!-- ========== TAB 1: OVERVIEW (DASHBOARD) ========== -->
+          <section id="tab-dashboard" class="tab-view space-y-5">
+            <!-- Highlighted Top Study Note / Quote Banner -->
+            <div class="view-enter stagger-1 rounded-[12px] px-5 py-4 flex items-center justify-between gap-4" style="background-color: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 4px solid var(--accent);">
+              <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                <div class="w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0" style="background-color: var(--bg-surface); border: 1px solid var(--accent-border); color: var(--accent);">
+                  <i data-lucide="quote" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <p id="quote-text" class="text-[14px] sm:text-[15px] font-medium leading-snug" style="color: var(--text-primary); transition: opacity 200ms var(--ease);">"Success is the sum of small efforts, repeated day in and day out."</p>
+                    <span id="quote-author" class="text-[12px] font-medium whitespace-nowrap" style="color: var(--accent);">&mdash; Robert Collier</span>
+                  </div>
+                </div>
+              </div>
+              <button onclick="rotateQuote()" class="btn btn-secondary btn-icon shrink-0" style="width:32px;height:32px;" title="Next study note" aria-label="Next study note">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- 4 Compact Stat Cards (Numbers only, clean hierarchy) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 view-enter stagger-1">
+              <div class="surface p-5">
+                <div class="text-[13px]" style="color: var(--text-secondary);">Open tasks</div>
+                <div id="stat-open-tasks" class="font-mono-num text-[30px] font-medium leading-none mt-3" style="color: var(--text-primary);">6</div>
+                <div id="stat-open-meta" class="text-[12px] mt-2" style="color: var(--text-muted);">8 total scheduled</div>
+              </div>
+              <div class="surface p-5">
+                <div class="text-[13px]" style="color: var(--text-secondary);">Completed today</div>
+                <div id="stat-completed-today" class="font-mono-num text-[30px] font-medium leading-none mt-3" style="color: var(--text-primary);">2</div>
+                <div id="stat-completed-rate" class="text-[12px] mt-2" style="color: var(--sem-pos);">25% of task list</div>
+              </div>
+              <div class="surface p-5">
+                <div class="text-[13px]" style="color: var(--text-secondary);">Current streak</div>
+                <div id="stat-streak-val" class="font-mono-num text-[30px] font-medium leading-none mt-3" style="color: var(--accent);">7</div>
+                <div id="stat-streak-meta" class="text-[12px] mt-2" style="color: var(--text-muted);">Best: 7 consecutive days</div>
+              </div>
+              <div class="surface p-5">
+                <div class="text-[13px]" style="color: var(--text-secondary);">Total XP</div>
+                <div id="stat-total-xp" class="font-mono-num text-[30px] font-medium leading-none mt-3" style="color: var(--text-primary);">1,240</div>
+                <div id="stat-xp-next" class="text-[12px] mt-2" style="color: var(--text-muted);">360 XP to level 5</div>
+              </div>
+            </div>
+
+            <!-- Main Asymmetric Grid: Agenda (Left 2/3) + Focus Chronometer (Right 1/3) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <!-- Agenda Column -->
+              <div class="lg:col-span-8 space-y-4 view-enter stagger-2">
+                <div class="surface overflow-hidden">
+                  <div class="px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)]">
+                    <div>
+                      <h2 class="text-[15px] font-medium" style="color: var(--text-primary);">Today and upcoming</h2>
+                      <p class="text-[12px] mt-0.5" style="color: var(--text-muted);">Check off items to earn XP and maintain your streak</p>
+                    </div>
+                    <div class="seg-group">
+                      <button onclick="setDashTaskFilter('all', this)" class="seg-btn dash-filter-btn active">All</button>
+                      <button onclick="setDashTaskFilter('pending', this)" class="seg-btn dash-filter-btn">Pending</button>
+                      <button onclick="setDashTaskFilter('done', this)" class="seg-btn dash-filter-btn">Done</button>
+                    </div>
+                  </div>
+                  <div id="dash-tasks-list" class="divide-y divide-[var(--border)]"></div>
+                  <div class="px-5 py-3 border-t border-[var(--border)] flex items-center justify-between">
+                    <span id="dash-list-footer" class="text-[12px]" style="color: var(--text-muted);">Showing top items</span>
+                    <button onclick="switchTab('tasks')" class="btn btn-ghost btn-sm">
+                      <span>View all tasks</span>
+                      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Nearest Exam Card -->
+                <div class="surface p-5">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-[13px] font-medium" style="color: var(--text-secondary);">Nearest exam</span>
+                    <button onclick="switchTab('examprep')" class="text-[12px] hover:underline" style="color: var(--accent);">Open hub</button>
+                  </div>
+                  <div id="dash-nearest-exam"></div>
+                </div>
+              </div>
+
+              <!-- Focus Chronometer Moment (Right 1/3) -->
+              <div class="lg:col-span-4 view-enter stagger-3">
+                <div class="surface pomo-backdrop p-5">
+                  <div class="flex items-center justify-between mb-4">
+                    <div>
+                      <h2 class="text-[15px] font-medium" style="color: var(--text-primary);">Focus timer</h2>
+                      <p id="dash-pomo-sublabel" class="text-[12px] mt-0.5 font-mono-num" style="color: var(--text-muted);">Cycle 1 of 4 &middot; +30 XP</p>
+                    </div>
+                    <button onclick="switchTab('settings')" class="btn btn-ghost btn-icon" style="width:28px;height:28px;" title="Configure durations" aria-label="Configure timer durations">
+                      <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Mode Selector -->
+                  <div class="seg-group w-full mb-5" style="display: grid; grid-template-columns: repeat(3, 1fr);">
+                    <button onclick="setPomodoroMode('focus')" id="btn-pomo-focus" class="seg-btn pomo-mode-btn active">Focus</button>
+                    <button onclick="setPomodoroMode('shortBreak')" id="btn-pomo-short" class="seg-btn pomo-mode-btn">Short</button>
+                    <button onclick="setPomodoroMode('longBreak')" id="btn-pomo-long" class="seg-btn pomo-mode-btn">Long</button>
+                  </div>
+
+                  <!-- Precision SVG Chronometer Ring -->
+                  <div class="relative w-48 h-48 mx-auto my-2 flex items-center justify-center">
+                    <svg class="w-full h-full" viewBox="0 0 180 180" aria-hidden="true">
+                      <!-- Subtle outer tick ring -->
+                      <circle id="dash-pomo-orbit" class="chronometer-orbit" cx="90" cy="90" r="82" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="2 10"></circle>
+                      <!-- Track -->
+                      <circle cx="90" cy="90" r="70" fill="none" stroke="var(--bg-raised)" stroke-width="6"></circle>
+                      <!-- Progress -->
+                      <circle id="dash-pomo-circle" class="pomo-ring-progress" cx="90" cy="90" r="70" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="439.82" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 90 90)"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                      <span id="dash-pomo-time" class="font-mono-num text-[34px] font-medium tracking-tight" style="color: var(--text-primary);">25:00</span>
+                      <span id="dash-pomo-badge" class="text-[12px] mt-1" style="color: var(--text-muted);">Focus session</span>
+                    </div>
+                  </div>
+
+                  <!-- Cycle Dots -->
+                  <div class="flex items-center justify-center gap-2 my-4">
+                    <span class="dot" id="cycle-dot-1" style="background-color: var(--accent);"></span>
+                    <span class="dot" id="cycle-dot-2" style="background-color: var(--border-strong);"></span>
+                    <span class="dot" id="cycle-dot-3" style="background-color: var(--border-strong);"></span>
+                    <span class="dot" id="cycle-dot-4" style="background-color: var(--border-strong);"></span>
+                  </div>
+
+                  <!-- Controls -->
+                  <div class="flex items-center gap-2">
+                    <button onclick="togglePomodoro()" id="dash-pomo-play-btn" class="btn btn-accent flex-1">
+                      <i data-lucide="play" class="w-4 h-4" id="dash-pomo-play-icon"></i>
+                      <span id="dash-pomo-play-text">Start focus</span>
+                    </button>
+                    <button onclick="resetPomodoro()" class="btn btn-secondary btn-icon" style="width:36px;height:36px;" title="Reset timer" aria-label="Reset timer">
+                      <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== TAB 2: TASKS ========== -->
+          <section id="tab-tasks" class="tab-view hidden space-y-5">
+            <!-- Toolbar -->
+            <div class="surface p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3 view-enter">
+              <div class="flex items-center gap-1 overflow-x-auto pb-0.5 xl:pb-0">
+                <button onclick="setTaskCategoryFilter('all', this)" class="seg-btn task-cat-pill active whitespace-nowrap" style="border: 1px solid var(--border); background: var(--bg-raised); color: var(--text-primary); padding: 0 10px;">All</button>
+                <button onclick="setTaskCategoryFilter('Study', this)" class="seg-btn task-cat-pill whitespace-nowrap" style="padding: 0 10px;">Study</button>
+                <button onclick="setTaskCategoryFilter('Assignment', this)" class="seg-btn task-cat-pill whitespace-nowrap" style="padding: 0 10px;">Assignment</button>
+                <button onclick="setTaskCategoryFilter('Exam Prep', this)" class="seg-btn task-cat-pill whitespace-nowrap" style="padding: 0 10px;">Exam prep</button>
+                <button onclick="setTaskCategoryFilter('Personal', this)" class="seg-btn task-cat-pill whitespace-nowrap" style="padding: 0 10px;">Personal</button>
+                <button onclick="setTaskCategoryFilter('recurring', this)" class="seg-btn task-cat-pill whitespace-nowrap" style="padding: 0 10px;">Daily</button>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                <div class="relative flex-1 sm:w-48">
+                  <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);"></i>
+                  <input type="text" id="task-search-input" oninput="renderTasksList()" placeholder="Search" class="field" style="padding-left: 32px; height: 32px;" />
+                </div>
+                <select id="task-priority-select" onchange="renderTasksList()" class="field field-select" style="width: auto; height: 32px; padding-top: 0; padding-bottom: 0;">
+                  <option value="all">All priorities</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+                <select id="task-sort-select" onchange="renderTasksList()" class="field field-select" style="width: auto; height: 32px; padding-top: 0; padding-bottom: 0;">
+                  <option value="dueDate">Due date</option>
+                  <option value="priority">Priority</option>
+                  <option value="created">Newest</option>
+                </select>
+                <button onclick="openTaskModal()" class="btn btn-primary btn-sm">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Add task</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Tasks Surface -->
+            <div class="surface overflow-hidden view-enter stagger-2">
+              <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between">
+                <span class="text-[13px] font-medium" style="color: var(--text-primary);">Active</span>
+                <span id="active-tasks-count" class="font-mono-num text-[12px]" style="color: var(--text-muted);">0</span>
+              </div>
+              <div id="active-tasks-list" class="divide-y divide-[var(--border)]"></div>
+            </div>
+
+            <!-- Completed Collapsible -->
+            <div class="surface overflow-hidden view-enter stagger-3">
+              <button onclick="toggleCompletedAccordion()" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-[var(--bg-raised)] transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="text-[13px] font-medium" style="color: var(--text-secondary);">Completed</span>
+                  <span id="completed-tasks-count" class="font-mono-num text-[12px]" style="color: var(--text-muted);">0</span>
+                </div>
+                <i data-lucide="chevron-down" id="accordion-chevron" class="w-4 h-4 transition-transform" style="color: var(--text-muted);"></i>
+              </button>
+              <div id="completed-tasks-container" class="hidden divide-y divide-[var(--border)] border-t border-[var(--border)]"></div>
+            </div>
+          </section>
+
+          <!-- ========== TAB 3: TIMETABLE ========== -->
+          <section id="tab-timetable" class="tab-view hidden space-y-4">
+            <div class="surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 view-enter">
+              <div class="flex items-center gap-4 flex-wrap text-[12px]" style="color: var(--text-secondary);">
+                <span class="flex items-center gap-1.5"><span class="dot" style="background-color: #5b8fc7;"></span>Lecture</span>
+                <span class="flex items-center gap-1.5"><span class="dot" style="background-color: #9376b8;"></span>Deep work</span>
+                <span class="flex items-center gap-1.5"><span class="dot" style="background-color: #48a57e;"></span>Revision</span>
+                <span class="flex items-center gap-1.5"><span class="dot" style="background-color: #cf923e;"></span>Assignment</span>
+                <span class="flex items-center gap-1.5"><span class="dot" style="background-color: #7c7a74;"></span>Break</span>
+              </div>
+              <button onclick="openTimetableModal()" class="btn btn-primary btn-sm">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Add block</span>
+              </button>
+            </div>
+
+            <div class="surface overflow-x-auto view-enter stagger-2">
+              <div class="min-w-[880px]" id="timetable-canvas"></div>
+            </div>
+          </section>
+
+          <!-- ========== TAB 4: EXAM PREP ========== -->
+          <section id="tab-examprep" class="tab-view hidden space-y-5">
+            <div class="surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 view-enter">
+              <div>
+                <h2 class="text-[15px] font-medium" style="color: var(--text-primary);">Exam syllabus tracker</h2>
+                <p class="text-[12px] mt-0.5" style="color: var(--text-muted);">Each completed syllabus topic awards 15 XP</p>
+              </div>
+              <button onclick="openExamModal()" class="btn btn-primary btn-sm">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Add exam</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div id="exam-cards-grid" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4 view-enter stagger-2"></div>
+
+              <!-- Synced Exam Sprint Timer -->
+              <div class="lg:col-span-4 view-enter stagger-3">
+                <div class="surface pomo-backdrop p-5">
+                  <h3 class="text-[15px] font-medium" style="color: var(--text-primary);">Sprint timer</h3>
+                  <p class="text-[12px] mt-0.5 mb-5" style="color: var(--text-muted);">Synced with your overview focus timer</p>
+
+                  <div class="relative w-44 h-44 mx-auto my-2 flex items-center justify-center">
+                    <svg class="w-full h-full" viewBox="0 0 180 180" aria-hidden="true">
+                      <circle cx="90" cy="90" r="68" fill="none" stroke="var(--bg-raised)" stroke-width="6"></circle>
+                      <circle id="exam-pomo-circle" class="pomo-ring-progress" cx="90" cy="90" r="68" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="427.25" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 90 90)"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                      <span id="exam-pomo-time" class="font-mono-num text-[30px] font-medium" style="color: var(--text-primary);">25:00</span>
+                      <span id="exam-pomo-mode" class="text-[12px] mt-1" style="color: var(--text-muted);">Focus</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2 mt-5">
+                    <button onclick="togglePomodoro()" class="btn btn-accent flex-1">
+                      <i data-lucide="play" class="w-4 h-4" id="exam-pomo-play-icon"></i>
+                      <span id="exam-pomo-play-text">Start session</span>
+                    </button>
+                    <button onclick="resetPomodoro()" class="btn btn-secondary btn-icon" style="width:36px;height:36px;" title="Reset timer" aria-label="Reset timer">
+                      <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== TAB 5: ANALYTICS ========== -->
+          <section id="tab-analytics" class="tab-view hidden space-y-5">
+            <div class="surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 view-enter">
+              <div>
+                <h2 class="text-[15px] font-medium" style="color: var(--text-primary);">Study velocity</h2>
+                <p class="text-[12px] mt-0.5" style="color: var(--text-muted);">Tasks completed, XP earned, and category share</p>
+              </div>
+              <div class="seg-group">
+                <button onclick="setAnalyticsTimeframe('daily', this)" class="seg-btn analytics-tf-btn active">Daily</button>
+                <button onclick="setAnalyticsTimeframe('weekly', this)" class="seg-btn analytics-tf-btn">Weekly</button>
+                <button onclick="setAnalyticsTimeframe('monthly', this)" class="seg-btn analytics-tf-btn">Monthly</button>
+              </div>
+            </div>
+
+            <!-- Compact Stats Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 view-enter stagger-1">
+              <div class="surface p-5">
+                <div class="text-[13px]" style="color: var(--text-secondary);">Completed tasks</div>
+                <div id="analytics-stat-completed" class="font-mono-num text-[28px] font-medium leading-none mt-3">0</div>
+                <div class="text-[12px] mt-2" style="color: var(--text-muted);">On current task list</div>
+              </div>
+              <div class="surface p-5">
+                <div class="text-[13px]" style="color: var(--text-secondary);">Total XP</div>
+                <div id="analytics-stat-xp" class="font-mono-num text-[28px] font-medium leading-none mt-3" style="color: var(--accent);">0</div>
+                <div class="text-[12px] mt-2" style="color: var(--text-muted);">Tasks, topics, and focus</div>
+              </div>
+              <div class="surface p-5">
+                <div class="text-[13px]" style="color: var(--text-secondary);">Best streak</div>
+                <div id="analytics-stat-best-streak" class="font-mono-num text-[28px] font-medium leading-none mt-3">7</div>
+                <div class="text-[12px] mt-2" style="color: var(--text-muted);">Consecutive active days</div>
+              </div>
+              <div class="surface p-5">
+                <div class="text-[13px]" style="color: var(--text-secondary);">Daily average</div>
+                <div id="analytics-stat-avg-tasks" class="font-mono-num text-[28px] font-medium leading-none mt-3">0.0</div>
+                <div class="text-[12px] mt-2" style="color: var(--text-muted);">Tasks per active day</div>
+              </div>
+            </div>
+
+            <!-- Hierarchy: Main wide chart (8 cols) + Completion ring (4 cols) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 view-enter stagger-2">
+              <div class="surface p-5 lg:col-span-8">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 class="text-[15px] font-medium" style="color: var(--text-primary);">Activity and XP over time</h3>
+                    <p class="text-[12px] mt-0.5" style="color: var(--text-muted);">Bars show completed tasks, line tracks XP earned</p>
+                  </div>
+                </div>
+                <div class="relative h-[280px] w-full">
+                  <canvas id="analyticsComboChart"></canvas>
+                </div>
+              </div>
+
+              <div class="surface p-5 lg:col-span-4 flex flex-col items-center justify-between text-center">
+                <div class="w-full text-left">
+                  <h3 class="text-[15px] font-medium" style="color: var(--text-primary);">Completion rate</h3>
+                  <p class="text-[12px] mt-0.5" style="color: var(--text-muted);">Share of tasks finished</p>
+                </div>
+                <div class="relative w-44 h-44 my-3 flex items-center justify-center">
+                  <svg class="w-full h-full" viewBox="0 0 180 180" aria-hidden="true">
+                    <circle cx="90" cy="90" r="72" fill="none" stroke="var(--bg-raised)" stroke-width="10"></circle>
+                    <circle id="analytics-rate-ring" class="analytics-ring-progress" cx="90" cy="90" r="72" fill="none" stroke="var(--accent)" stroke-width="10" stroke-dasharray="452.39" stroke-dashoffset="340" stroke-linecap="round" transform="rotate(-90 90 90)"></circle>
+                  </svg>
+                  <div class="absolute flex flex-col items-center">
+                    <span id="analytics-rate-pct" class="font-mono-num text-[32px] font-medium" style="color: var(--text-primary);">0%</span>
+                    <span class="text-[12px]" style="color: var(--text-muted);">Complete</span>
+                  </div>
+                </div>
+                <div class="w-full flex items-center justify-between pt-3 border-t border-[var(--border)] text-[12px]">
+                  <span id="ring-completed-label" class="font-mono-num" style="color: var(--text-secondary);">0 done</span>
+                  <span id="ring-pending-label" class="font-mono-num" style="color: var(--text-muted);">0 open</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Breakdown Table (Single clean table, no duplicate equal chart) -->
+            <div class="surface overflow-hidden view-enter stagger-3">
+              <div class="px-5 py-4 border-b border-[var(--border)]">
+                <h3 class="text-[15px] font-medium" style="color: var(--text-primary);">Breakdown by category</h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-[12px]" style="color: var(--text-muted);">
+                      <th class="py-3 px-5 font-medium">Category</th>
+                      <th class="py-3 px-4 font-medium text-right">Total</th>
+                      <th class="py-3 px-4 font-medium text-right">Done</th>
+                      <th class="py-3 px-4 font-medium text-right">Rate</th>
+                      <th class="py-3 px-5 font-medium w-[35%]">Progress</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analytics-category-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== TAB 6: SETTINGS ========== -->
+          <section id="tab-settings" class="tab-view hidden space-y-5">
+            <!-- Live Theme Preview Header with Subtle Ambient Desk-Light Motion -->
+            <div class="surface preview-stage p-6 view-enter stagger-1">
+              <div class="preview-sweep"></div>
+              <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <h2 class="text-[16px] font-medium" style="color: var(--text-primary);">Appearance and workspace</h2>
+                  <p class="text-[13px] mt-1 max-w-xl" style="color: var(--text-secondary);">Switch between Dusk Slate and Warm Linen, tune your accent color, customize focus timer intervals, or back up local data.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="tag tag-accent font-mono-num" id="settings-active-summary">Dark &middot; Copper</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <!-- Theme & Accent (Left 7 cols) -->
+              <div class="lg:col-span-7 space-y-4 view-enter stagger-2">
+                <!-- Theme Picker -->
+                <div class="surface p-5">
+                  <h3 class="text-[14px] font-medium mb-1" style="color: var(--text-primary);">Theme</h3>
+                  <p class="text-[12px] mb-4" style="color: var(--text-muted);">Balanced blue-slate dark and soft low-glare linen light palettes</p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button onclick="setTheme('dark')" id="theme-card-dark" class="theme-badge-btn text-left p-3.5 rounded-[10px] border border-[var(--border)] bg-[var(--bg-raised)]">
+                      <div class="h-14 rounded-[6px] mb-3 p-2 flex flex-col justify-between" style="background: #252a34; border: 1px solid rgba(232,236,244,0.14);">
+                        <div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background:#d98e3b"></span><span class="w-6 h-1.5 rounded-full" style="background:#353c49"></span></div>
+                        <div class="h-2 w-12 rounded-sm" style="background:#eef1f6; opacity:0.85"></div>
+                      </div>
+                      <div class="text-[13px] font-medium" style="color: var(--text-primary);">Dusk</div>
+                      <div class="text-[11px]" style="color: var(--text-muted);">Soft slate dark</div>
+                    </button>
+
+                    <button onclick="setTheme('light')" id="theme-card-light" class="theme-badge-btn text-left p-3.5 rounded-[10px] border border-[var(--border)] bg-[var(--bg-raised)]">
+                      <div class="h-14 rounded-[6px] mb-3 p-2 flex flex-col justify-between" style="background: #e6e2d9; border: 1px solid rgba(38,34,28,0.16);">
+                        <div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background:#a65c14"></span><span class="w-6 h-1.5 rounded-full" style="background:#d6d0c4"></span></div>
+                        <div class="h-2 w-12 rounded-sm" style="background:#23201b; opacity:0.8"></div>
+                      </div>
+                      <div class="text-[13px] font-medium" style="color: var(--text-primary);">Linen</div>
+                      <div class="text-[11px]" style="color: var(--text-muted);">Warm stone light</div>
+                    </button>
+
+                    <button onclick="setTheme('system')" id="theme-card-system" class="theme-badge-btn text-left p-3.5 rounded-[10px] border border-[var(--border)] bg-[var(--bg-raised)]">
+                      <div class="h-14 rounded-[6px] mb-3 overflow-hidden flex" style="border: 1px solid var(--border-strong);">
+                        <div class="w-1/2 p-2" style="background:#252a34;"><span class="block w-5 h-1.5 rounded-sm mt-7" style="background:#eef1f6;opacity:0.85"></span></div>
+                        <div class="w-1/2 p-2" style="background:#e6e2d9;"><span class="block w-5 h-1.5 rounded-sm mt-7" style="background:#23201b;opacity:0.8"></span></div>
+                      </div>
+                      <div class="text-[13px] font-medium" style="color: var(--text-primary);">System</div>
+                      <div class="text-[11px]" style="color: var(--text-muted);">Match OS setting</div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Accent Palette Picker -->
+                <div class="surface p-5">
+                  <h3 class="text-[14px] font-medium mb-1" style="color: var(--text-primary);">Accent color</h3>
+                  <p class="text-[12px] mb-4" style="color: var(--text-muted);">Applied to selections, focus rings, progress bars, and primary charts</p>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button onclick="setAccent('copper')" id="accent-btn-copper" class="swatch-btn">
+                      <span class="swatch-dot" style="background:#d98e3b;"></span>
+                      <span>Copper</span>
+                    </button>
+                    <button onclick="setAccent('sage')" id="accent-btn-sage" class="swatch-btn">
+                      <span class="swatch-dot" style="background:#52a67d;"></span>
+                      <span>Sage</span>
+                    </button>
+                    <button onclick="setAccent('cobalt')" id="accent-btn-cobalt" class="swatch-btn">
+                      <span class="swatch-dot" style="background:#5c92cc;"></span>
+                      <span>Cobalt</span>
+                    </button>
+                    <button onclick="setAccent('terracotta')" id="accent-btn-terracotta" class="swatch-btn">
+                      <span class="swatch-dot" style="background:#cf6e58;"></span>
+                      <span>Terracotta</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Focus Timer Durations -->
+                <div class="surface p-5">
+                  <h3 class="text-[14px] font-medium mb-1" style="color: var(--text-primary);">Focus timer intervals</h3>
+                  <p class="text-[12px] mb-4" style="color: var(--text-muted);">Customize Pomodoro lengths in minutes</p>
+                  <div class="grid grid-cols-3 gap-3">
+                    <div>
+                      <label for="set-pomo-focus" class="block text-[12px] mb-1.5" style="color: var(--text-secondary);">Focus</label>
+                      <input type="number" id="set-pomo-focus" min="5" max="90" class="field font-mono-num" onchange="saveTimerSettings()" />
+                    </div>
+                    <div>
+                      <label for="set-pomo-short" class="block text-[12px] mb-1.5" style="color: var(--text-secondary);">Short break</label>
+                      <input type="number" id="set-pomo-short" min="1" max="30" class="field font-mono-num" onchange="saveTimerSettings()" />
+                    </div>
+                    <div>
+                      <label for="set-pomo-long" class="block text-[12px] mb-1.5" style="color: var(--text-secondary);">Long break</label>
+                      <input type="number" id="set-pomo-long" min="5" max="60" class="field font-mono-num" onchange="saveTimerSettings()" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Profile, Preferences & Data (Right 5 cols) -->
+              <div class="lg:col-span-5 space-y-4 view-enter stagger-3">
+                <div class="surface p-5">
+                  <h3 class="text-[14px] font-medium mb-3" style="color: var(--text-primary);">Profile</h3>
+                  <div class="space-y-3">
+                    <div>
+                      <label for="set-display-name" class="block text-[12px] mb-1.5" style="color: var(--text-secondary);">Display name</label>
+                      <div class="flex gap-2">
+                        <input type="text" id="set-display-name" class="field" placeholder="Your name" />
+                        <button onclick="saveProfileName()" class="btn btn-secondary">Save</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="surface divide-y divide-[var(--border)]">
+                  <div class="p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-[13px] font-medium" style="color: var(--text-primary);">Sound effects</div>
+                      <div class="text-[12px]" style="color: var(--text-muted);">Chimes on task completion and timer end</div>
+                    </div>
+                    <button type="button" id="pref-sound" role="switch" aria-checked="true" class="switch-track" onclick="togglePreference('sound')"><span class="switch-knob"></span></button>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-[13px] font-medium" style="color: var(--text-primary);">Celebrations</div>
+                      <div class="text-[12px]" style="color: var(--text-muted);">Subtle confetti on completing tasks</div>
+                    </div>
+                    <button type="button" id="pref-confetti" role="switch" aria-checked="true" class="switch-track" onclick="togglePreference('confetti')"><span class="switch-knob"></span></button>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-[13px] font-medium" style="color: var(--text-primary);">Compact density</div>
+                      <div class="text-[12px]" style="color: var(--text-muted);">Tighter padding across lists and rows</div>
+                    </div>
+                    <button type="button" id="pref-compact" role="switch" aria-checked="false" class="switch-track" onclick="togglePreference('compact')"><span class="switch-knob"></span></button>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-[13px] font-medium" style="color: var(--text-primary);">Reduce motion</div>
+                      <div class="text-[12px]" style="color: var(--text-muted);">Disable ambient animations and transitions</div>
+                    </div>
+                    <button type="button" id="pref-reduced-motion" role="switch" aria-checked="false" class="switch-track" onclick="togglePreference('reducedMotion')"><span class="switch-knob"></span></button>
+                  </div>
+                </div>
+
+                <div class="surface p-5 space-y-3">
+                  <h3 class="text-[14px] font-medium" style="color: var(--text-primary);">Local data</h3>
+                  <p class="text-[12px]" style="color: var(--text-muted);">All tasks, schedules, and settings are stored in this browser</p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <button onclick="exportAppData()" class="btn btn-secondary btn-sm">
+                      <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                      <span>Export JSON</span>
+                    </button>
+                    <label class="btn btn-secondary btn-sm cursor-pointer">
+                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                      <span>Import JSON</span>
+                      <input type="file" accept="application/json" class="hidden" onchange="importAppData(event)" />
+                    </label>
+                    <button onclick="resetAllAppData()" class="btn btn-secondary btn-sm">
+                      <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                      <span>Load sample data</span>
+                    </button>
+                    <button onclick="startFreshWorkspace()" class="btn btn-danger btn-sm">
+                      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                      <span>Start fresh</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Task Modal -->
+  <div id="task-modal" class="modal-overlay hidden">
+    <div class="modal-panel">
+      <div class="flex items-center justify-between pb-3.5 border-b border-[var(--border)] mb-4">
+        <h3 id="task-modal-title" class="text-[15px] font-medium" style="color: var(--text-primary);">New task</h3>
+        <button onclick="closeModal('task-modal')" class="btn btn-ghost btn-icon" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); saveTaskFromModal();" class="space-y-4">
+        <input type="hidden" id="modal-task-id" value="" />
+        <div>
+          <label for="modal-task-title" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Title</label>
+          <input type="text" id="modal-task-title" required placeholder="Review Linear Algebra Chapter 5" class="field" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="modal-task-category" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Category</label>
+            <select id="modal-task-category" class="field field-select">
+              <option value="Study">Study</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Exam Prep">Exam Prep</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div>
+            <label for="modal-task-priority" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Priority</label>
+            <select id="modal-task-priority" class="field field-select">
+              <option value="High">High (50 XP)</option>
+              <option value="Medium" selected>Medium (25 XP)</option>
+              <option value="Low">Low (10 XP)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="modal-task-duedate" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Due date and time</label>
+          <input type="datetime-local" id="modal-task-duedate" class="field font-mono-num" />
+        </div>
+        <div>
+          <label for="modal-task-notes" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Notes</label>
+          <textarea id="modal-task-notes" rows="2" placeholder="Optional details" class="field resize-none"></textarea>
+        </div>
+
+        <!-- Repeat Daily Toggle -->
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-[8px]" style="background-color: var(--bg-raised); border: 1px solid var(--border);">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="repeat" class="w-4 h-4 shrink-0" style="color: var(--text-secondary);"></i>
+            <div>
+              <div class="text-[13px] font-medium" style="color: var(--text-primary);">Repeat daily</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">Resets automatically each new day</div>
+            </div>
+          </div>
+          <button type="button" id="daily-recurring-toggle" onclick="toggleRecurringSwitch()" role="switch" aria-checked="false" class="switch-track">
+            <span class="switch-knob" id="daily-recurring-knob"></span>
+          </button>
+          <input type="hidden" id="modal-task-recurring" value="false" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-[var(--border)]">
+          <button type="button" onclick="closeModal('task-modal')" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-accent">Save task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Timetable Modal -->
+  <div id="timetable-modal" class="modal-overlay hidden">
+    <div class="modal-panel">
+      <div class="flex items-center justify-between pb-3.5 border-b border-[var(--border)] mb-4">
+        <h3 id="tt-modal-title" class="text-[15px] font-medium" style="color: var(--text-primary);">Add schedule block</h3>
+        <button onclick="closeModal('timetable-modal')" class="btn btn-ghost btn-icon" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); saveTimetableFromModal();" class="space-y-4">
+        <input type="hidden" id="modal-tt-id" value="" />
+        <div>
+          <label for="modal-tt-title" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Title</label>
+          <input type="text" id="modal-tt-title" required placeholder="Algorithms deep work" class="field" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="modal-tt-day" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Day</label>
+            <select id="modal-tt-day" class="field field-select">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </div>
+          <div>
+            <label for="modal-tt-type" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Type</label>
+            <select id="modal-tt-type" onchange="syncTimetableColorByType()" class="field field-select">
+              <option value="Lecture">Lecture</option>
+              <option value="Deep Work">Deep Work</option>
+              <option value="Revision">Revision</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Rest/Break">Rest/Break</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="modal-tt-start" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Start</label>
+            <input type="time" id="modal-tt-start" required class="field font-mono-num" />
+          </div>
+          <div>
+            <label for="modal-tt-end" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">End</label>
+            <input type="time" id="modal-tt-end" required class="field font-mono-num" />
+          </div>
+        </div>
+        <input type="hidden" id="modal-tt-color" value="#5b8fc7" />
+
+        <div class="flex items-center justify-between pt-3 border-t border-[var(--border)]">
+          <button type="button" id="btn-tt-delete" onclick="deleteTimetableFromModal()" class="btn btn-danger hidden">Delete</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="closeModal('timetable-modal')" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-accent">Save block</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Exam Modal -->
+  <div id="exam-modal" class="modal-overlay hidden">
+    <div class="modal-panel">
+      <div class="flex items-center justify-between pb-3.5 border-b border-[var(--border)] mb-4">
+        <h3 class="text-[15px] font-medium" style="color: var(--text-primary);">Add exam</h3>
+        <button onclick="closeModal('exam-modal')" class="btn btn-ghost btn-icon" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); saveExamFromModal();" class="space-y-4">
+        <div>
+          <label for="modal-exam-subject" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Subject</label>
+          <input type="text" id="modal-exam-subject" required placeholder="Linear Algebra" class="field" />
+        </div>
+        <div>
+          <label for="modal-exam-date" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Exam date</label>
+          <input type="date" id="modal-exam-date" required class="field font-mono-num" />
+        </div>
+        <div>
+          <label for="modal-exam-topics" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Syllabus topics (comma or line separated)</label>
+          <textarea id="modal-exam-topics" rows="4" placeholder="Eigenvalues, Vector spaces, Orthogonality" class="field resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-[var(--border)]">
+          <button type="button" onclick="closeModal('exam-modal')" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-accent">Add exam</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Level Up Modal -->
+  <div id="levelup-modal" class="modal-overlay hidden">
+    <div class="modal-panel text-center" style="max-width: 380px;">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-[12px] flex items-center justify-center" style="background-color: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);">
+        <i data-lucide="award" class="w-6 h-6"></i>
+      </div>
+      <h3 id="levelup-modal-title" class="text-[20px] font-medium" style="color: var(--text-primary);">Level 5 reached</h3>
+      <p id="levelup-modal-subtitle" class="text-[13px] mt-1 mb-5" style="color: var(--text-secondary);">Rank updated: Diligent scholar</p>
+      <button onclick="closeModal('levelup-modal')" class="btn btn-accent w-full">Continue</button>
+    </div>
+  </div>
+
+  <!-- 5. First-Run Welcome Modal (New User Setup) -->
+  <div id="welcome-modal" class="modal-overlay hidden" data-static="true">
+    <div class="modal-panel" style="max-width: 460px;">
+      <div class="flex items-center gap-2.5 mb-4">
+        <div class="w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0" style="background-color: var(--accent); color: var(--accent-fg);">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 2.5H13V13.5L8 10.4L3 13.5V2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M6 6.2L7.4 7.6L10.2 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-[16px] font-medium leading-tight" style="color: var(--text-primary);">Set up Trackrly</h3>
+          <p class="text-[12px]" style="color: var(--text-muted);">Choose how to initialize your workspace</p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="welcome-display-name" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-secondary);">Your name</label>
+          <input type="text" id="welcome-display-name" class="field" placeholder="Enter your name" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button type="button" onclick="completeOnboarding('fresh')" class="text-left p-4 rounded-[10px] border transition-colors hover:border-[var(--accent)]" style="background-color: var(--bg-raised); border-color: var(--border-strong);">
+            <div class="flex items-center justify-between mb-2">
+              <i data-lucide="file-plus-2" class="w-4 h-4" style="color: var(--accent);"></i>
+              <span class="tag tag-accent" style="height:20px;font-size:11px;padding:0 6px;">Clean</span>
+            </div>
+            <div class="text-[13px] font-medium" style="color: var(--text-primary);">Start fresh</div>
+            <div class="text-[12px] mt-1" style="color: var(--text-muted);">Empty tasks, timetable, and exams from Level 1</div>
+          </button>
+
+          <button type="button" onclick="completeOnboarding('sample')" class="text-left p-4 rounded-[10px] border transition-colors hover:border-[var(--border-strong)]" style="background-color: var(--bg-surface); border-color: var(--border);">
+            <div class="flex items-center justify-between mb-2">
+              <i data-lucide="layout-template" class="w-4 h-4" style="color: var(--text-secondary);"></i>
+              <span class="tag" style="height:20px;font-size:11px;padding:0 6px;">Demo</span>
+            </div>
+            <div class="text-[13px] font-medium" style="color: var(--text-primary);">Use sample data</div>
+            <div class="text-[12px] mt-1" style="color: var(--text-muted);">Pre-loaded tasks, schedule, and two exams</div>
+          </button>
+        </div>
+
+        <p class="text-[11px]" style="color: var(--text-muted);">You can switch between a blank workspace and sample data anytime in Settings.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       TRACKRLY APPLICATION ENGINE
+       All state persists in localStorage (compatible with legacy studyapp_* keys)
+       ============================================================ */
+
+    const SoundFx = {
+      ctx: null,
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        return this.ctx;
+      },
+      play(type) {
+        if (!App.settings.sound) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        try {
+          if (type === 'task') {
+            this.tone(523.25, now, 0.14, 0.08, 'sine');
+            this.tone(659.25, now + 0.07, 0.18, 0.08, 'sine');
+          } else if (type === 'levelup') {
+            [440, 554.37, 659.25, 880].forEach((f, i) => this.tone(f, now + i * 0.09, 0.3, 0.08, 'triangle'));
+          } else if (type === 'timerEnd') {
+            this.tone(392, now, 0.5, 0.1, 'sine');
+            this.tone(587.33, now + 0.18, 0.7, 0.08, 'sine');
+          } else if (type === 'click') {
+            this.tone(720, now, 0.035, 0.025, 'sine');
+          }
+        } catch (e) {}
+      },
+      tone(freq, start, dur, vol, wave) {
+        const ctx = this.ctx;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(vol, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur);
+      }
+    };
+
+    const DEFAULT_SETTINGS = {
+      theme: 'dark',           // 'dark' | 'light' | 'system'
+      accent: 'copper',        // 'copper' | 'sage' | 'cobalt' | 'terracotta'
+      displayName: 'Rudra',
+      sound: true,
+      confetti: true,
+      compact: false,
+      reducedMotion: false,
+      pomoFocus: 25,
+      pomoShort: 5,
+      pomoLong: 15
+    };
+
+    const TYPE_COLORS = {
+      'Lecture': '#5b8fc7',
+      'Deep Work': '#9376b8',
+      'Revision': '#48a57e',
+      'Assignment': '#cf923e',
+      'Rest/Break': '#7c7a74'
+    };
+
+    const App = {
+      xp: 1240,
+      streak: 7,
+      bestStreak: 7,
+      lastActivityDate: '',
+      tasks: [],
+      timetable: [],
+      exams: [],
+      history: [],
+      settings: { ...DEFAULT_SETTINGS },
+
+      currentTab: 'dashboard',
+      taskFilterCategory: 'all',
+      dashTaskFilter: 'all',
+      analyticsTimeframe: 'daily',
+      sidebarCollapsed: false,
+      completedAccordionOpen: false,
+
+      pomodoro: {
+        mode: 'focus',
+        totalSeconds: 25 * 60,
+        secondsLeft: 25 * 60,
+        isRunning: false,
+        timerId: null,
+        sessionCount: 0
+      },
+
+      charts: { combo: null },
+
+      quotes: [
+        { text: 'Success is the sum of small efforts, repeated day in and day out.', author: 'Robert Collier' },
+        { text: 'The secret of getting ahead is getting started.', author: 'Mark Twain' },
+        { text: 'Live as if you were to die tomorrow. Learn as if you were to live forever.', author: 'Mahatma Gandhi' },
+        { text: 'Discipline is choosing between what you want now and what you want most.', author: 'Abraham Lincoln' },
+        { text: 'It always seems impossible until it is done.', author: 'Nelson Mandela' }
+      ],
+      currentQuoteIdx: 0
+    };
+
+    // ============================================================
+    // UTILITIES
+    // ============================================================
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function getRelativeDateStr(offset) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr.length === 10 ? dateStr + 'T00:00:00' : dateStr);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+    function generateUUID() {
+      return 'tr-' + Math.random().toString(36).slice(2, 9) + '-' + Date.now().toString(36);
+    }
+    function getInitials(name) {
+      const parts = (name || 'U').trim().split(/\s+/);
+      return parts.slice(0, 2).map(p => p[0] ? p[0].toUpperCase() : '').join('') || 'U';
+    }
+    function calcLevel(xp) {
+      return Math.min(50, Math.max(1, Math.floor(Math.sqrt(Math.max(0, xp) / 100)) + 1));
+    }
+    function getLevelBaseXP(lvl) { return lvl <= 1 ? 0 : Math.pow(lvl - 1, 2) * 100; }
+    function getNextLevelXP(lvl) { return lvl >= 50 ? Math.pow(50, 2) * 100 : Math.pow(lvl, 2) * 100; }
+    function getLevelTitle(lvl) {
+      if (lvl <= 2) return 'New scholar';
+      if (lvl <= 4) return 'Steady learner';
+      if (lvl <= 7) return 'Diligent scholar';
+      if (lvl <= 11) return 'Focused adept';
+      if (lvl <= 18) return 'Deep thinker';
+      if (lvl <= 30) return 'Senior fellow';
+      return 'Master scholar';
+    }
+    function getAccentHex() {
+      return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d98e3b';
+    }
+
+    // ============================================================
+    // THEME, SETTINGS & PERSISTENCE
+    // ============================================================
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem('trackrly_settings');
+        if (raw) App.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+      } catch (e) {
+        App.settings = { ...DEFAULT_SETTINGS };
+      }
+      applySettings();
+    }
+    function saveSettings() {
+      localStorage.setItem('trackrly_settings', JSON.stringify(App.settings));
+    }
+    function getResolvedTheme() {
+      if (App.settings.theme === 'system') {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      return App.settings.theme === 'light' ? 'light' : 'dark';
+    }
+    function applySettings() {
+      const root = document.documentElement;
+      const resolved = getResolvedTheme();
+      root.setAttribute('data-theme', resolved);
+      root.setAttribute('data-accent', App.settings.accent || 'copper');
+      root.setAttribute('data-density', App.settings.compact ? 'compact' : 'comfortable');
+      root.setAttribute('data-motion', App.settings.reducedMotion ? 'reduced' : 'normal');
+
+      // Update sidebar quick theme label
+      const qLabel = document.getElementById('quick-theme-label');
+      const qIcon = document.getElementById('quick-theme-icon');
+      if (qLabel) qLabel.textContent = resolved === 'dark' ? 'Light theme' : 'Dark theme';
+      if (qIcon) qIcon.setAttribute('data-lucide', resolved === 'dark' ? 'sun' : 'moon');
+
+      // Update profile display
+      const name = App.settings.displayName || 'Student';
+      const uName = document.getElementById('sidebar-user-name');
+      const uAv = document.getElementById('sidebar-avatar');
+      if (uName) uName.textContent = name;
+      if (uAv) uAv.textContent = getInitials(name);
+
+      // Sync Settings tab UI if present
+      ['dark', 'light', 'system'].forEach(t => {
+        const el = document.getElementById(`theme-card-${t}`);
+        if (el) el.classList.toggle('selected', App.settings.theme === t);
+      });
+      ['copper', 'sage', 'cobalt', 'terracotta'].forEach(a => {
+        const el = document.getElementById(`accent-btn-${a}`);
+        if (el) el.classList.toggle('selected', App.settings.accent === a);
+      });
+
+      const summary = document.getElementById('settings-active-summary');
+      if (summary) {
+        const tLabel = App.settings.theme === 'system' ? `System (${resolved})` : (resolved === 'dark' ? 'Dusk' : 'Linen');
+        const aLabel = (App.settings.accent || 'copper').replace(/^\w/, c => c.toUpperCase());
+        summary.textContent = `${tLabel} · ${aLabel}`;
+      }
+
+      const prefMap = [
+        ['pref-sound', App.settings.sound],
+        ['pref-confetti', App.settings.confetti],
+        ['pref-compact', App.settings.compact],
+        ['pref-reduced-motion', App.settings.reducedMotion]
+      ];
+      prefMap.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('aria-checked', val ? 'true' : 'false');
+      });
+
+      const fInput = document.getElementById('set-pomo-focus');
+      const sInput = document.getElementById('set-pomo-short');
+      const lInput = document.getElementById('set-pomo-long');
+      const nInput = document.getElementById('set-display-name');
+      if (fInput) fInput.value = App.settings.pomoFocus;
+      if (sInput) sInput.value = App.settings.pomoShort;
+      if (lInput) lInput.value = App.settings.pomoLong;
+      if (nInput && document.activeElement !== nInput) nInput.value = App.settings.displayName;
+
+      // Refresh chart colors if analytics visible
+      if (App.currentTab === 'analytics' && App.charts.combo) {
+        renderAnalytics();
+      }
+      refreshIcons();
+    }
+
+    function setTheme(theme) {
+      App.settings.theme = theme;
+      saveSettings();
+      applySettings();
+      SoundFx.play('click');
+    }
+    function cycleThemeQuick() {
+      const next = getResolvedTheme() === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      showToast(`Switched to ${next === 'dark' ? 'Dusk' : 'Linen'} theme`, 'info');
+    }
+    function setAccent(accent) {
+      App.settings.accent = accent;
+      saveSettings();
+      applySettings();
+      SoundFx.play('click');
+    }
+    function togglePreference(key) {
+      App.settings[key] = !App.settings[key];
+      saveSettings();
+      applySettings();
+      SoundFx.play('click');
+    }
+    function saveProfileName() {
+      const val = (document.getElementById('set-display-name').value || '').trim();
+      if (!val) {
+        showToast('Enter a display name', 'error');
+        return;
+      }
+      App.settings.displayName = val;
+      saveSettings();
+      applySettings();
+      showToast('Profile name updated', 'success');
+    }
+    function saveTimerSettings() {
+      const f = Math.min(90, Math.max(5, parseInt(document.getElementById('set-pomo-focus').value, 10) || 25));
+      const s = Math.min(30, Math.max(1, parseInt(document.getElementById('set-pomo-short').value, 10) || 5));
+      const l = Math.min(60, Math.max(5, parseInt(document.getElementById('set-pomo-long').value, 10) || 15));
+      App.settings.pomoFocus = f;
+      App.settings.pomoShort = s;
+      App.settings.pomoLong = l;
+      saveSettings();
+      if (!App.pomodoro.isRunning) {
+        setPomodoroMode(App.pomodoro.mode);
+      }
+      showToast('Timer intervals saved', 'success');
+    }
+    function exportAppData() {
+      const payload = {
+        app: 'Trackrly',
+        exportedAt: new Date().toISOString(),
+        xp: App.xp,
+        streak: App.streak,
+        bestStreak: App.bestStreak,
+        lastActivityDate: App.lastActivityDate,
+        tasks: App.tasks,
+        timetable: App.timetable,
+        exams: App.exams,
+        history: App.history,
+        settings: App.settings
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `trackrly-backup-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported', 'success');
+    }
+    function importAppData(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (typeof data.xp === 'number') { App.xp = data.xp; localStorage.setItem('studyapp_xp', String(data.xp)); }
+          if (typeof data.streak === 'number') { App.streak = data.streak; localStorage.setItem('studyapp_streak', String(data.streak)); }
+          if (typeof data.bestStreak === 'number') { App.bestStreak = data.bestStreak; localStorage.setItem('studyapp_best_streak', String(data.bestStreak)); }
+          if (Array.isArray(data.tasks)) { App.tasks = data.tasks; saveTasks(); }
+          if (Array.isArray(data.timetable)) { App.timetable = data.timetable; saveTimetable(); }
+          if (Array.isArray(data.exams)) { App.exams = data.exams; saveExams(); }
+          if (Array.isArray(data.history)) { App.history = data.history; saveHistory(); }
+          if (data.settings) { App.settings = { ...DEFAULT_SETTINGS, ...data.settings }; saveSettings(); }
+          applySettings();
+          updateGamificationUI();
+          switchTab(App.currentTab);
+          showToast('Backup imported', 'success');
+        } catch (e) {
+          showToast('Invalid backup file', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+    function resetAllAppData() {
+      if (!confirm('Load the sample workspace? This will replace your current tasks, timetable, exams, and XP.')) return;
+      ['studyapp_xp', 'studyapp_streak', 'studyapp_best_streak', 'studyapp_last_activity_date', 'studyapp_tasks', 'studyapp_timetable', 'studyapp_exams', 'studyapp_history', 'studyapp_recurring_reset_date'].forEach(k => localStorage.removeItem(k));
+      localStorage.setItem('trackrly_onboarded', 'true');
+      initLocalStorage();
+      applySettings();
+      updateGamificationUI();
+      setPomodoroMode('focus');
+      switchTab('dashboard');
+      showToast('Sample workspace loaded', 'info');
+    }
+
+    function initEmptyWorkspace() {
+      App.xp = 0;
+      App.streak = 0;
+      App.bestStreak = 0;
+      App.lastActivityDate = '';
+      App.tasks = [];
+      App.timetable = [];
+      App.exams = [];
+      App.history = [];
+      App.pomodoro.sessionCount = 0;
+
+      localStorage.setItem('studyapp_xp', '0');
+      localStorage.setItem('studyapp_streak', '0');
+      localStorage.setItem('studyapp_best_streak', '0');
+      localStorage.setItem('studyapp_last_activity_date', '');
+      localStorage.setItem('studyapp_tasks', '[]');
+      localStorage.setItem('studyapp_timetable', '[]');
+      localStorage.setItem('studyapp_exams', '[]');
+      localStorage.setItem('studyapp_history', '[]');
+      localStorage.setItem('studyapp_recurring_reset_date', getTodayStr());
+      localStorage.setItem('trackrly_onboarded', 'true');
+    }
+
+    function startFreshWorkspace() {
+      if (!confirm('Clear all tasks, timetable blocks, exams, XP, and streak to start fresh from zero?')) return;
+      initEmptyWorkspace();
+      applySettings();
+      updateGamificationUI();
+      setPomodoroMode('focus');
+      switchTab('dashboard');
+      showToast('Started fresh — ready for your first task', 'success');
+    }
+
+    function completeOnboarding(mode) {
+      const nameInput = document.getElementById('welcome-display-name');
+      const nameVal = nameInput ? nameInput.value.trim() : '';
+      if (nameVal) {
+        App.settings.displayName = nameVal;
+      } else if (mode === 'fresh') {
+        App.settings.displayName = 'Student';
+      }
+      saveSettings();
+
+      if (mode === 'fresh') {
+        initEmptyWorkspace();
+      } else {
+        ['studyapp_xp', 'studyapp_streak', 'studyapp_best_streak', 'studyapp_last_activity_date', 'studyapp_tasks', 'studyapp_timetable', 'studyapp_exams', 'studyapp_history', 'studyapp_recurring_reset_date'].forEach(k => localStorage.removeItem(k));
+        localStorage.setItem('trackrly_onboarded', 'true');
+        initLocalStorage();
+      }
+
+      closeModal('welcome-modal');
+      applySettings();
+      updateGamificationUI();
+      setPomodoroMode('focus');
+      switchTab('dashboard');
+      showToast(mode === 'fresh' ? 'Workspace ready — add your first task' : 'Sample workspace loaded', 'success');
+    }
+
+    // Listen for OS theme changes when set to System
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+        if (App.settings.theme === 'system') applySettings();
+      });
+    }
+
+    // ============================================================
+    // DATA INITIALIZATION (Pre-loaded sample workspace)
+    // ============================================================
+    function initLocalStorage() {
+      if (localStorage.getItem('studyapp_xp') === null) localStorage.setItem('studyapp_xp', '1240');
+      App.xp = parseInt(localStorage.getItem('studyapp_xp') || '1240', 10);
+
+      if (localStorage.getItem('studyapp_streak') === null) localStorage.setItem('studyapp_streak', '7');
+      App.streak = parseInt(localStorage.getItem('studyapp_streak') || '7', 10);
+
+      if (localStorage.getItem('studyapp_best_streak') === null) localStorage.setItem('studyapp_best_streak', '7');
+      App.bestStreak = parseInt(localStorage.getItem('studyapp_best_streak') || '7', 10);
+
+      if (localStorage.getItem('studyapp_last_activity_date') === null) localStorage.setItem('studyapp_last_activity_date', getTodayStr());
+      App.lastActivityDate = localStorage.getItem('studyapp_last_activity_date') || getTodayStr();
+
+      if (localStorage.getItem('studyapp_tasks') === null) {
+        const sampleTasks = [
+          { id: generateUUID(), title: 'Review Linear Algebra Chapter 5', category: 'Study', priority: 'High', dueDate: getRelativeDateStr(1) + 'T14:00', notes: 'Focus on eigenvalues and eigenvectors calculations.', recurring: false, completed: false, completedAt: null },
+          { id: generateUUID(), title: 'Submit Physics Lab Report', category: 'Assignment', priority: 'High', dueDate: getRelativeDateStr(2) + 'T17:00', notes: 'Verify error margins and graphs before submission.', recurring: false, completed: false, completedAt: null },
+          { id: generateUUID(), title: 'Read History Chapter 8', category: 'Study', priority: 'Medium', dueDate: getRelativeDateStr(3) + 'T19:00', notes: 'Summarize key treaties and timeline in notes.', recurring: false, completed: false, completedAt: null },
+          { id: generateUUID(), title: 'Practice Calculus Problems', category: 'Exam Prep', priority: 'High', dueDate: getRelativeDateStr(4) + 'T16:30', notes: 'Complete 15 practice integrals from past papers.', recurring: false, completed: false, completedAt: null },
+          { id: generateUUID(), title: 'Watch CS Lecture Recording', category: 'Study', priority: 'Low', dueDate: getRelativeDateStr(5) + 'T20:00', notes: 'Module 4 on dynamic programming and recursion trees.', recurring: false, completed: false, completedAt: null },
+          { id: generateUUID(), title: 'Update Project Documentation', category: 'Assignment', priority: 'Medium', dueDate: getRelativeDateStr(6) + 'T23:59', notes: 'Outline system architecture and API endpoints.', recurring: false, completed: false, completedAt: null },
+          { id: generateUUID(), title: 'Morning Run', category: 'Personal', priority: 'Low', dueDate: getTodayStr() + 'T07:30', notes: '5 km endurance jog around campus park.', recurring: true, completed: true, completedAt: getTodayStr() + 'T07:45' },
+          { id: generateUUID(), title: 'Group Study Session - Networks', category: 'Study', priority: 'Medium', dueDate: getRelativeDateStr(1) + 'T15:00', notes: 'Review OSI layer 3 routing algorithms.', recurring: false, completed: true, completedAt: getTodayStr() + 'T11:20' }
+        ];
+        localStorage.setItem('studyapp_tasks', JSON.stringify(sampleTasks));
+      }
+      try { App.tasks = JSON.parse(localStorage.getItem('studyapp_tasks') || '[]'); } catch (e) { App.tasks = []; }
+
+      if (localStorage.getItem('studyapp_timetable') === null) {
+        const sampleTimetable = [
+          { id: generateUUID(), day: 'Monday', startTime: '09:00', endTime: '10:30', title: 'Advanced Mathematics', type: 'Lecture', color: TYPE_COLORS['Lecture'] },
+          { id: generateUUID(), day: 'Monday', startTime: '14:00', endTime: '16:00', title: 'Deep Work: Algorithms', type: 'Deep Work', color: TYPE_COLORS['Deep Work'] },
+          { id: generateUUID(), day: 'Tuesday', startTime: '10:00', endTime: '11:30', title: 'Physics Lecture', type: 'Lecture', color: TYPE_COLORS['Lecture'] },
+          { id: generateUUID(), day: 'Tuesday', startTime: '15:00', endTime: '17:00', title: 'Revision: Linear Algebra', type: 'Revision', color: TYPE_COLORS['Revision'] },
+          { id: generateUUID(), day: 'Wednesday', startTime: '09:00', endTime: '10:30', title: 'Computer Networks', type: 'Lecture', color: TYPE_COLORS['Lecture'] },
+          { id: generateUUID(), day: 'Wednesday', startTime: '13:00', endTime: '14:00', title: 'Lunch Break', type: 'Rest/Break', color: TYPE_COLORS['Rest/Break'] },
+          { id: generateUUID(), day: 'Thursday', startTime: '10:00', endTime: '12:00', title: 'Deep Work: Project', type: 'Deep Work', color: TYPE_COLORS['Deep Work'] },
+          { id: generateUUID(), day: 'Thursday', startTime: '16:00', endTime: '17:00', title: 'Revision: Calculus', type: 'Revision', color: TYPE_COLORS['Revision'] },
+          { id: generateUUID(), day: 'Friday', startTime: '09:00', endTime: '11:00', title: 'Physics Lab', type: 'Lecture', color: TYPE_COLORS['Lecture'] },
+          { id: generateUUID(), day: 'Friday', startTime: '14:00', endTime: '15:00', title: 'Rest and Recreation', type: 'Rest/Break', color: TYPE_COLORS['Rest/Break'] },
+          { id: generateUUID(), day: 'Saturday', startTime: '10:00', endTime: '13:00', title: 'Weekly Revision', type: 'Revision', color: TYPE_COLORS['Revision'] },
+          { id: generateUUID(), day: 'Sunday', startTime: '15:00', endTime: '17:00', title: 'Assignment Work', type: 'Assignment', color: TYPE_COLORS['Assignment'] }
+        ];
+        localStorage.setItem('studyapp_timetable', JSON.stringify(sampleTimetable));
+      }
+      try { App.timetable = JSON.parse(localStorage.getItem('studyapp_timetable') || '[]'); } catch (e) { App.timetable = []; }
+
+      if (localStorage.getItem('studyapp_exams') === null) {
+        const sampleExams = [
+          {
+            id: generateUUID(),
+            subject: 'Advanced Mathematics',
+            examDate: getRelativeDateStr(15),
+            topics: [
+              { id: generateUUID(), title: 'Limits & Continuity', done: true },
+              { id: generateUUID(), title: 'Derivatives', done: true },
+              { id: generateUUID(), title: 'Integration', done: true },
+              { id: generateUUID(), title: 'Differential Equations', done: false },
+              { id: generateUUID(), title: 'Vector Calculus', done: false },
+              { id: generateUUID(), title: 'Linear Algebra', done: false },
+              { id: generateUUID(), title: 'Matrix Operations', done: false },
+              { id: generateUUID(), title: 'Eigenvalues', done: false },
+              { id: generateUUID(), title: 'Fourier Series', done: false },
+              { id: generateUUID(), title: 'Laplace Transform', done: false }
+            ]
+          },
+          {
+            id: generateUUID(),
+            subject: 'Physics - Electromagnetism',
+            examDate: getRelativeDateStr(8),
+            topics: [
+              { id: generateUUID(), title: "Coulomb's Law", done: true },
+              { id: generateUUID(), title: 'Electric Fields', done: true },
+              { id: generateUUID(), title: "Gauss's Law", done: true },
+              { id: generateUUID(), title: 'Electric Potential', done: true },
+              { id: generateUUID(), title: 'Capacitance', done: true },
+              { id: generateUUID(), title: 'Magnetic Fields', done: false },
+              { id: generateUUID(), title: "Faraday's Law", done: false },
+              { id: generateUUID(), title: "Maxwell's Equations", done: false }
+            ]
+          }
+        ];
+        localStorage.setItem('studyapp_exams', JSON.stringify(sampleExams));
+      }
+      try { App.exams = JSON.parse(localStorage.getItem('studyapp_exams') || '[]'); } catch (e) { App.exams = []; }
+
+      if (localStorage.getItem('studyapp_history') === null) {
+        const counts = [2, 3, 2, 4, 3, 5, 3, 2, 4, 3, 4, 5, 3, 2];
+        const xps    = [65, 95, 70, 140, 85, 165, 110, 60, 130, 90, 125, 155, 105, 75];
+        const sampleHistory = counts.map((c, idx) => ({
+          date: getRelativeDateStr(-(counts.length - 1 - idx)),
+          completed: c,
+          xp: xps[idx],
+          categories: {
+            Study: Math.max(1, Math.floor(c * 0.5)),
+            Assignment: Math.floor(c * 0.25),
+            'Exam Prep': Math.floor(c * 0.25),
+            Personal: c > 3 ? 1 : 0
+          }
+        }));
+        localStorage.setItem('studyapp_history', JSON.stringify(sampleHistory));
+      }
+      try { App.history = JSON.parse(localStorage.getItem('studyapp_history') || '[]'); } catch (e) { App.history = []; }
+    }
+
+    function saveTasks() { localStorage.setItem('studyapp_tasks', JSON.stringify(App.tasks)); }
+    function saveTimetable() { localStorage.setItem('studyapp_timetable', JSON.stringify(App.timetable)); }
+    function saveExams() { localStorage.setItem('studyapp_exams', JSON.stringify(App.exams)); }
+    function saveHistory() { localStorage.setItem('studyapp_history', JSON.stringify(App.history)); }
+    function saveXP(val) { App.xp = Math.max(0, val); localStorage.setItem('studyapp_xp', String(App.xp)); }
+
+    // ============================================================
+    // GAMIFICATION
+    // ============================================================
+    function awardXP(amount, reason = 'Completed') {
+      const oldLevel = calcLevel(App.xp);
+      saveXP(App.xp + amount);
+      const newLevel = calcLevel(App.xp);
+      recordHistoryActivity(amount, 0, null);
+      updateGamificationUI();
+
+      if (newLevel > oldLevel) {
+        SoundFx.play('levelup');
+        fireConfetti(true);
+        document.getElementById('levelup-modal-title').textContent = `Level ${newLevel} reached`;
+        document.getElementById('levelup-modal-subtitle').textContent = `Rank updated: ${getLevelTitle(newLevel)}`;
+        openModal('levelup-modal');
+      } else {
+        showToast(`+${amount} XP — ${reason}`, 'success');
+      }
+    }
+    function checkStreakOnActivity() {
+      const today = getTodayStr();
+      const last = App.lastActivityDate;
+      let streak = App.streak;
+      if (!last) streak = 1;
+      else if (last === today) { /* unchanged */ }
+      else if (last === getRelativeDateStr(-1)) streak += 1;
+      else streak = 1;
+
+      App.streak = streak;
+      App.lastActivityDate = today;
+      if (streak > App.bestStreak) {
+        App.bestStreak = streak;
+        localStorage.setItem('studyapp_best_streak', String(streak));
+      }
+      localStorage.setItem('studyapp_streak', String(streak));
+      localStorage.setItem('studyapp_last_activity_date', today);
+      updateGamificationUI();
+    }
+    function recordHistoryActivity(xpGain, compCount, category) {
+      const today = getTodayStr();
+      let rec = App.history.find(h => h.date === today);
+      if (!rec) {
+        rec = { date: today, completed: 0, xp: 0, categories: { Study: 0, Assignment: 0, 'Exam Prep': 0, Personal: 0 } };
+        App.history.push(rec);
+      }
+      rec.xp += xpGain;
+      rec.completed += compCount;
+      if (category && rec.categories && rec.categories[category] !== undefined) {
+        rec.categories[category] += compCount;
+      }
+      saveHistory();
+    }
+    function fireConfetti(big = false) {
+      if (!App.settings.confetti || App.settings.reducedMotion || typeof confetti !== 'function') return;
+      const accent = getAccentHex();
+      confetti({
+        particleCount: big ? 110 : 38,
+        spread: big ? 80 : 52,
+        origin: { y: 0.68 },
+        colors: [accent, '#f1f0ec', '#48b081', '#6293cc'],
+        scalar: 0.9
+      });
+    }
+    function updateGamificationUI() {
+      const level = calcLevel(App.xp);
+      const baseXP = getLevelBaseXP(level);
+      const nextXP = getNextLevelXP(level);
+      const pct = Math.min(100, Math.max(0, Math.round(((App.xp - baseXP) / Math.max(1, nextXP - baseXP)) * 100)));
+      const needed = Math.max(0, nextXP - App.xp);
+
+      const pendingCount = App.tasks.filter(t => !t.completed).length;
+      const pendingBadge = document.getElementById('sidebar-pending-count');
+      if (pendingBadge) pendingBadge.textContent = pendingCount;
+
+      document.getElementById('sidebar-level-badge').textContent = `Lvl ${level}`;
+      document.getElementById('sidebar-level-title').textContent = getLevelTitle(level);
+      document.getElementById('sidebar-xp-text').textContent = `${App.xp.toLocaleString()} / ${nextXP.toLocaleString()}`;
+      document.getElementById('sidebar-xp-fill').style.width = `${pct}%`;
+      document.getElementById('sidebar-streak-text').textContent = `${App.streak}d streak`;
+      document.getElementById('collapsed-lvl-badge').textContent = level;
+
+      document.getElementById('header-xp-badge').textContent = `${App.xp.toLocaleString()} XP`;
+      document.getElementById('header-streak-badge').textContent = `${App.streak}d streak`;
+
+      const sVal = document.getElementById('stat-streak-val');
+      const sMeta = document.getElementById('stat-streak-meta');
+      const xVal = document.getElementById('stat-total-xp');
+      const xNext = document.getElementById('stat-xp-next');
+      if (sVal) sVal.textContent = App.streak;
+      if (sMeta) sMeta.textContent = `Best: ${App.bestStreak} consecutive days`;
+      if (xVal) xVal.textContent = App.xp.toLocaleString();
+      if (xNext) xNext.textContent = `${needed.toLocaleString()} XP to level ${Math.min(50, level + 1)}`;
+    }
+
+    // ============================================================
+    // TOASTS & ICONS
+    // ============================================================
+    function refreshIcons() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colorMap = {
+        success: 'var(--sem-pos)',
+        warning: 'var(--sem-warn)',
+        error: 'var(--sem-neg)',
+        info: 'var(--accent)'
+      };
+      const iconMap = {
+        success: 'check-circle-2',
+        warning: 'alert-circle',
+        error: 'x-circle',
+        info: 'info'
+      };
+      el.className = 'toast-item';
+      el.innerHTML = `
+        <i data-lucide="${iconMap[type] || 'info'}" class="w-4 h-4 shrink-0" style="color:${colorMap[type] || colorMap.info};"></i>
+        <span class="flex-1">${escapeHtml(message)}</span>
+        <button onclick="this.parentElement.remove()" class="btn btn-ghost btn-icon" style="width:24px;height:24px;" aria-label="Dismiss">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      `;
+      container.appendChild(el);
+      refreshIcons();
+      setTimeout(() => {
+        el.classList.add('out');
+        setTimeout(() => el.remove(), 200);
+      }, 3200);
+    }
+
+    // ============================================================
+    // NAVIGATION
+    // ============================================================
+    function switchTab(tabId) {
+      App.currentTab = tabId;
+      document.querySelectorAll('#sidebar .nav-item[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+      document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      const titles = {
+        dashboard: 'Overview',
+        tasks: 'Tasks',
+        timetable: 'Timetable',
+        examprep: 'Exam prep',
+        analytics: 'Analytics',
+        settings: 'Settings'
+      };
+      document.getElementById('header-page-title').textContent = titles[tabId] || 'Overview';
+      document.getElementById('header-date-meta').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+
+      if (tabId === 'dashboard') renderDashboard();
+      if (tabId === 'tasks') renderTasksList();
+      if (tabId === 'timetable') renderTimetableGrid();
+      if (tabId === 'examprep') renderExamPrep();
+      if (tabId === 'analytics') renderAnalytics();
+      if (tabId === 'settings') applySettings();
+
+      closeMobileSidebar();
+      const ws = document.querySelector('.workspace');
+      if (ws) ws.scrollTop = 0;
+      SoundFx.play('click');
+      refreshIcons();
+    }
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      App.sidebarCollapsed = !App.sidebarCollapsed;
+      sidebar.classList.toggle('collapsed', App.sidebarCollapsed);
+      const expandBtn = document.getElementById('sidebar-expand-btn');
+      const collapsedPill = document.getElementById('collapsed-profile-pill');
+      if (expandBtn) expandBtn.classList.toggle('hidden', !App.sidebarCollapsed);
+      if (collapsedPill) {
+        collapsedPill.classList.toggle('hidden', !App.sidebarCollapsed);
+        collapsedPill.classList.toggle('flex', App.sidebarCollapsed);
+      }
+      refreshIcons();
+    }
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.add('mobile-open');
+      document.getElementById('mobile-backdrop').classList.add('open');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('mobile-open');
+      document.getElementById('mobile-backdrop').classList.remove('open');
+    }
+
+    // ============================================================
+    // DASHBOARD
+    // ============================================================
+    function renderDashboard() {
+      const today = getTodayStr();
+      const total = App.tasks.length;
+      const open = App.tasks.filter(t => !t.completed).length;
+      const doneToday = App.tasks.filter(t => t.completed && t.completedAt && t.completedAt.startsWith(today)).length;
+      const allDone = App.tasks.filter(t => t.completed).length;
+      const rate = total > 0 ? Math.round((allDone / total) * 100) : 0;
+
+      document.getElementById('stat-open-tasks').textContent = open;
+      document.getElementById('stat-open-meta').textContent = `${total} total scheduled`;
+      document.getElementById('stat-completed-today').textContent = doneToday;
+      document.getElementById('stat-completed-rate').textContent = `${rate}% of task list`;
+      updateGamificationUI();
+      renderDashboardTasks();
+      renderNearestExam();
+    }
+    function setDashTaskFilter(filter, btn) {
+      App.dashTaskFilter = filter;
+      document.querySelectorAll('.dash-filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDashboardTasks();
+    }
+    function renderDashboardTasks() {
+      const container = document.getElementById('dash-tasks-list');
+      if (!container) return;
+
+      let list = [...App.tasks];
+      if (App.dashTaskFilter === 'pending') list = list.filter(t => !t.completed);
+      else if (App.dashTaskFilter === 'done') list = list.filter(t => t.completed);
+
+      list.sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        return new Date(a.dueDate || '2099-01-01') - new Date(b.dueDate || '2099-01-01');
+      });
+
+      const shown = list.slice(0, 6);
+      const footer = document.getElementById('dash-list-footer');
+      if (footer) footer.textContent = `Showing ${shown.length} of ${list.length}`;
+
+      if (shown.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-[13px]" style="color: var(--text-muted);">No tasks in this view</div>`;
+        return;
+      }
+
+      container.innerHTML = shown.map(task => {
+        const isDone = task.completed;
+        const priDot = task.priority === 'High' ? 'var(--sem-neg)' : (task.priority === 'Medium' ? 'var(--sem-warn)' : 'var(--text-muted)');
+        const xpReward = { High: 50, Medium: 25, Low: 10 }[task.priority] || 25;
+        return `
+          <div class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-[var(--bg-raised)] transition-colors ${isDone ? 'opacity-55' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <button onclick="toggleTaskCompletion('${task.id}')" class="check-box ${isDone ? 'checked' : ''}" aria-label="${isDone ? 'Mark incomplete' : 'Mark complete'}">
+                ${isDone ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[14px] truncate ${isDone ? 'line-through' : ''}" style="color: ${isDone ? 'var(--text-muted)' : 'var(--text-primary)'};">${escapeHtml(task.title)}</span>
+                  ${task.recurring ? '<span class="tag tag-accent" style="height:20px;font-size:11px;padding:0 6px;">Daily</span>' : ''}
+                </div>
+                <div class="text-[12px] flex items-center gap-2 mt-0.5" style="color: var(--text-muted);">
+                  <span>${escapeHtml(task.category)}</span>
+                  <span>&middot;</span>
+                  <span>${task.dueDate ? formatDueRelative(task.dueDate) : 'No deadline'}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="hidden sm:inline-flex items-center gap-1.5 text-[12px]" style="color: var(--text-secondary);">
+                <span class="dot" style="background-color:${priDot};"></span>
+                ${task.priority}
+              </span>
+              <span class="font-mono-num text-[12px] w-14 text-right" style="color: var(--text-muted);">+${xpReward} XP</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      refreshIcons();
+    }
+    function renderNearestExam() {
+      const el = document.getElementById('dash-nearest-exam');
+      if (!el) return;
+      if (App.exams.length === 0) {
+        el.innerHTML = `<p class="text-[13px]" style="color: var(--text-muted);">No upcoming exams scheduled</p>`;
+        return;
+      }
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const sorted = [...App.exams].sort((a, b) => new Date(a.examDate) - new Date(b.examDate));
+      const exam = sorted.find(e => new Date(e.examDate) >= today) || sorted[0];
+      const eDate = new Date(exam.examDate + 'T00:00:00');
+      const days = Math.ceil((eDate - today) / 86400000);
+      const total = (exam.topics || []).length;
+      const done = (exam.topics || []).filter(t => t.done).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      el.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="text-[15px] font-medium" style="color: var(--text-primary);">${escapeHtml(exam.subject)}</div>
+          <span class="tag font-mono-num ${days <= 7 ? 'tag-neg' : (days <= 14 ? 'tag-warn' : 'tag-pos')}">${days < 0 ? 'Passed' : days === 0 ? 'Today' : `${days}d left`}</span>
+        </div>
+        <div class="text-[12px] mt-1 mb-3" style="color: var(--text-muted);">${formatDisplayDate(exam.examDate)}</div>
+        <div class="flex items-center justify-between text-[12px] mb-1.5">
+          <span style="color: var(--text-secondary);">Syllabus mastery</span>
+          <span class="font-mono-num" style="color: var(--text-primary);">${done}/${total} &middot; ${pct}%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
+      `;
+    }
+    function rotateQuote() {
+      App.currentQuoteIdx = (App.currentQuoteIdx + 1) % App.quotes.length;
+      const q = App.quotes[App.currentQuoteIdx];
+      const t = document.getElementById('quote-text');
+      const a = document.getElementById('quote-author');
+      t.style.opacity = '0';
+      setTimeout(() => {
+        t.textContent = `"${q.text}"`;
+        a.textContent = `— ${q.author}`;
+        t.style.opacity = '1';
+      }, 160);
+    }
+
+    // ============================================================
+    // TASKS
+    // ============================================================
+    function setTaskCategoryFilter(cat, btn) {
+      App.taskFilterCategory = cat;
+      document.querySelectorAll('.task-cat-pill').forEach(b => {
+        b.style.background = 'transparent';
+        b.style.borderColor = 'transparent';
+        b.style.color = 'var(--text-secondary)';
+      });
+      if (btn) {
+        btn.style.background = 'var(--bg-raised)';
+        btn.style.borderColor = 'var(--border)';
+        btn.style.color = 'var(--text-primary)';
+      }
+      renderTasksList();
+    }
+    function renderTasksList() {
+      const activeEl = document.getElementById('active-tasks-list');
+      const compEl = document.getElementById('completed-tasks-container');
+      if (!activeEl || !compEl) return;
+
+      const priFilter = document.getElementById('task-priority-select').value;
+      const sortBy = document.getElementById('task-sort-select').value;
+      const q = document.getElementById('task-search-input').value.toLowerCase().trim();
+
+      let list = App.tasks.filter(t => {
+        if (App.taskFilterCategory === 'recurring' && !t.recurring) return false;
+        if (App.taskFilterCategory !== 'all' && App.taskFilterCategory !== 'recurring' && t.category !== App.taskFilterCategory) return false;
+        if (priFilter !== 'all' && t.priority !== priFilter) return false;
+        if (q && !(t.title || '').toLowerCase().includes(q) && !(t.notes || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === 'dueDate') return new Date(a.dueDate || '2099-01-01') - new Date(b.dueDate || '2099-01-01');
+        if (sortBy === 'priority') return ({ High: 3, Medium: 2, Low: 1 }[b.priority] || 0) - ({ High: 3, Medium: 2, Low: 1 }[a.priority] || 0);
+        return b.id.localeCompare(a.id);
+      });
+
+      const active = list.filter(t => !t.completed);
+      const completed = list.filter(t => t.completed);
+
+      document.getElementById('active-tasks-count').textContent = active.length;
+      document.getElementById('completed-tasks-count').textContent = completed.length;
+
+      activeEl.innerHTML = active.length === 0
+        ? `<div class="p-10 text-center text-[13px]" style="color: var(--text-muted);">No open tasks match these filters</div>`
+        : active.map(renderTaskRowHtml).join('');
+
+      compEl.innerHTML = completed.length === 0
+        ? `<div class="p-6 text-center text-[13px]" style="color: var(--text-muted);">No completed tasks yet</div>`
+        : completed.map(renderTaskRowHtml).join('');
+
+      refreshIcons();
+    }
+    function renderTaskRowHtml(task) {
+      const isDone = task.completed;
+      const priDot = task.priority === 'High' ? 'var(--sem-neg)' : (task.priority === 'Medium' ? 'var(--sem-warn)' : 'var(--text-muted)');
+      const xpReward = { High: 50, Medium: 25, Low: 10 }[task.priority] || 25;
+      const isOverdue = task.dueDate && new Date(task.dueDate) < new Date() && !isDone;
+
+      return `
+        <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg-raised)] transition-colors ${isDone ? 'opacity-60' : ''}">
+          <div class="flex items-start gap-3 min-w-0 flex-1">
+            <button onclick="toggleTaskCompletion('${task.id}')" class="check-box mt-0.5 ${isDone ? 'checked' : ''}" aria-label="${isDone ? 'Mark incomplete' : 'Mark complete'}">
+              ${isDone ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[14px] font-medium ${isDone ? 'line-through' : ''}" style="color: ${isDone ? 'var(--text-muted)' : 'var(--text-primary)'};">${escapeHtml(task.title)}</span>
+                <span class="tag">${escapeHtml(task.category)}</span>
+                ${task.recurring ? '<span class="tag tag-accent"><i data-lucide="repeat" class="w-3 h-3"></i>Daily</span>' : ''}
+              </div>
+              ${task.notes ? `<p class="text-[12px] mt-1 truncate" style="color: var(--text-muted);">${escapeHtml(task.notes)}</p>` : ''}
+              <div class="flex items-center gap-3 text-[12px] mt-1.5" style="color: var(--text-muted);">
+                <span style="color:${isOverdue ? 'var(--sem-neg)' : 'inherit'};">${task.dueDate ? formatDueRelative(task.dueDate) : 'No deadline'}</span>
+                <span>&middot;</span>
+                <span class="inline-flex items-center gap-1.5"><span class="dot" style="background-color:${priDot};"></span>${task.priority}</span>
+                <span>&middot;</span>
+                <span class="font-mono-num">+${xpReward} XP</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 self-end sm:self-center shrink-0">
+            <button onclick="openTaskModal('${task.id}')" class="btn btn-ghost btn-icon" title="Edit" aria-label="Edit task">
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+            </button>
+            <button onclick="deleteTask('${task.id}')" class="btn btn-ghost btn-icon" title="Delete" aria-label="Delete task" style="color: var(--text-muted);">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+    function formatDueRelative(dateStr) {
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const due = new Date(dateStr);
+      const dueDay = new Date(dateStr); dueDay.setHours(0, 0, 0, 0);
+      const diff = Math.round((dueDay - now) / 86400000);
+      const time = due.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      if (diff < 0) return `Overdue ${Math.abs(diff)}d`;
+      if (diff === 0) return `Today, ${time}`;
+      if (diff === 1) return `Tomorrow, ${time}`;
+      if (diff <= 7) return `In ${diff} days`;
+      return due.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+    function toggleTaskCompletion(id) {
+      const task = App.tasks.find(t => t.id === id);
+      if (!task) return;
+      task.completed = !task.completed;
+      if (task.completed) {
+        task.completedAt = new Date().toISOString();
+        const xp = { High: 50, Medium: 25, Low: 10 }[task.priority] || 25;
+        awardXP(xp, task.title);
+        checkStreakOnActivity();
+        recordHistoryActivity(0, 1, task.category);
+        fireConfetti(false);
+        SoundFx.play('task');
+      } else {
+        task.completedAt = null;
+        showToast('Task reopened', 'info');
+      }
+      saveTasks();
+      updateGamificationUI();
+      if (App.currentTab === 'tasks') renderTasksList();
+      if (App.currentTab === 'dashboard') renderDashboard();
+      if (App.currentTab === 'analytics') renderAnalytics();
+    }
+    function toggleCompletedAccordion() {
+      App.completedAccordionOpen = !App.completedAccordionOpen;
+      document.getElementById('completed-tasks-container').classList.toggle('hidden', !App.completedAccordionOpen);
+      document.getElementById('accordion-chevron').style.transform = App.completedAccordionOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+    function deleteTask(id) {
+      if (!confirm('Delete this task?')) return;
+      App.tasks = App.tasks.filter(t => t.id !== id);
+      saveTasks();
+      updateGamificationUI();
+      renderTasksList();
+      if (App.currentTab === 'dashboard') renderDashboard();
+      showToast('Task removed', 'warning');
+    }
+    function toggleRecurringSwitch() {
+      const on = document.getElementById('modal-task-recurring').value === 'true';
+      setRecurringSwitch(!on);
+    }
+    function setRecurringSwitch(on) {
+      const hidden = document.getElementById('modal-task-recurring');
+      const btn = document.getElementById('daily-recurring-toggle');
+      if (!hidden || !btn) return;
+      hidden.value = on ? 'true' : 'false';
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    function openTaskModal(taskId = null) {
+      const idEl = document.getElementById('modal-task-id');
+      const titleEl = document.getElementById('modal-task-title');
+      const catEl = document.getElementById('modal-task-category');
+      const priEl = document.getElementById('modal-task-priority');
+      const dueEl = document.getElementById('modal-task-duedate');
+      const notesEl = document.getElementById('modal-task-notes');
+
+      if (taskId) {
+        const task = App.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        document.getElementById('task-modal-title').textContent = 'Edit task';
+        idEl.value = task.id;
+        titleEl.value = task.title;
+        catEl.value = task.category;
+        priEl.value = task.priority;
+        dueEl.value = task.dueDate ? task.dueDate.slice(0, 16) : '';
+        notesEl.value = task.notes || '';
+        setRecurringSwitch(task.recurring === true);
+      } else {
+        document.getElementById('task-modal-title').textContent = 'New task';
+        idEl.value = '';
+        titleEl.value = '';
+        catEl.value = 'Study';
+        priEl.value = 'Medium';
+        dueEl.value = getRelativeDateStr(1) + 'T17:00';
+        notesEl.value = '';
+        setRecurringSwitch(false);
+      }
+      openModal('task-modal');
+      setTimeout(() => titleEl.focus(), 60);
+    }
+    function saveTaskFromModal() {
+      const id = document.getElementById('modal-task-id').value;
+      const title = document.getElementById('modal-task-title').value.trim();
+      const category = document.getElementById('modal-task-category').value;
+      const priority = document.getElementById('modal-task-priority').value;
+      const dueDate = document.getElementById('modal-task-duedate').value;
+      const notes = document.getElementById('modal-task-notes').value.trim();
+      const recurring = document.getElementById('modal-task-recurring').value === 'true';
+
+      if (!title) { showToast('Task title is required', 'error'); return; }
+      if (id) {
+        const task = App.tasks.find(t => t.id === id);
+        if (task) Object.assign(task, { title, category, priority, dueDate, notes, recurring });
+        showToast('Task updated', 'info');
+      } else {
+        App.tasks.unshift({ id: generateUUID(), title, category, priority, dueDate, notes, recurring, completed: false, completedAt: null });
+        showToast('Task added', 'success');
+      }
+      saveTasks();
+      updateGamificationUI();
+      closeModal('task-modal');
+      if (App.currentTab === 'tasks') renderTasksList();
+      if (App.currentTab === 'dashboard') renderDashboard();
+    }
+    function resetDailyRecurringTasks() {
+      const today = getTodayStr();
+      const key = 'studyapp_recurring_reset_date';
+      if (localStorage.getItem(key) === today) return;
+      let count = 0;
+      App.tasks.forEach(t => {
+        if (t.recurring && t.completed && t.completedAt && !t.completedAt.startsWith(today)) {
+          t.completed = false;
+          t.completedAt = null;
+          count++;
+        }
+      });
+      if (count > 0) {
+        saveTasks();
+        showToast(`${count} daily task${count > 1 ? 's' : ''} reset for today`, 'info');
+      }
+      localStorage.setItem(key, today);
+    }
+
+    // ============================================================
+    // TIMETABLE
+    // ============================================================
+    const DAYS_LIST = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const START_HOUR = 6;
+    const END_HOUR = 23;
+    const SLOT_HEIGHT = 36;
+
+    function timeToMinutes(str) {
+      if (!str) return 0;
+      const [h, m] = str.split(':').map(Number);
+      return h * 60 + (m || 0);
+    }
+    function minutesToTimeStr(total) {
+      return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+    }
+    function syncTimetableColorByType() {
+      const type = document.getElementById('modal-tt-type').value;
+      document.getElementById('modal-tt-color').value = TYPE_COLORS[type] || '#5b8fc7';
+    }
+    function renderTimetableGrid() {
+      const canvas = document.getElementById('timetable-canvas');
+      if (!canvas) return;
+      const todayName = DAYS_LIST[(new Date().getDay() + 6) % 7];
+      const totalSlots = (END_HOUR - START_HOUR) * 2;
+      const totalHeight = totalSlots * SLOT_HEIGHT;
+
+      let html = `<div class="grid grid-cols-[68px_repeat(7,1fr)] sticky top-0 z-30 border-b border-[var(--border)]" style="background-color: var(--bg-surface);">`;
+      html += `<div class="h-10 border-r border-[var(--border)] flex items-center justify-center text-[12px]" style="color: var(--text-muted);">Time</div>`;
+      DAYS_LIST.forEach(d => {
+        const isToday = d === todayName;
+        html += `<div class="h-10 border-r border-[var(--border)] flex items-center justify-center gap-1.5 text-[13px] ${isToday ? 'font-medium' : ''}" style="color: ${isToday ? 'var(--accent)' : 'var(--text-secondary)'}; background: ${isToday ? 'var(--accent-soft)' : 'transparent'};">${d.slice(0, 3)}</div>`;
+      });
+      html += `</div>`;
+
+      html += `<div class="relative grid grid-cols-[68px_repeat(7,1fr)]" style="height:${totalHeight}px;">`;
+      for (let s = 0; s < totalSlots; s++) {
+        const mins = START_HOUR * 60 + s * 30;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        const tStr = minutesToTimeStr(mins);
+        const label = m === 0 ? (h === 12 ? '12:00' : `${h > 12 ? h - 12 : h}${h >= 12 ? 'p' : 'a'}`) : '';
+        html += `<div class="tt-time-label">${label}</div>`;
+        DAYS_LIST.forEach(day => {
+          html += `<div onclick="openTimetableModal(null,'${day}','${tStr}')" class="tt-slot ${m === 30 ? 'hour-line' : ''}" style="background:${day === todayName ? 'var(--accent-soft)' : 'transparent'}; opacity:${day === todayName ? '0.28' : '1'};" title="Add block on ${day} at ${tStr}"></div>`;
+        });
+      }
+
+      DAYS_LIST.forEach((day, idx) => {
+        App.timetable.filter(b => b.day === day).forEach(b => {
+          const startMin = timeToMinutes(b.startTime);
+          const endMin = timeToMinutes(b.endTime);
+          const top = ((startMin - START_HOUR * 60) / 30) * SLOT_HEIGHT + 1;
+          const height = Math.max(30, ((endMin - startMin) / 30) * SLOT_HEIGHT - 4);
+          const col = TYPE_COLORS[b.type] || b.color || '#5b8fc7';
+          const leftExpr = `calc(68px + (100% - 68px) * ${idx} / 7 + 4px)`;
+          const widthExpr = `calc((100% - 68px) / 7 - 8px)`;
+          html += `
+            <div onclick="event.stopPropagation(); openTimetableModal('${b.id}')" class="tt-block"
+                 style="left:${leftExpr}; width:${widthExpr}; top:${top}px; height:${height}px; background:var(--bg-surface); border-left-color:${col};">
+              <div class="text-[12px] font-medium truncate" style="color:var(--text-primary);">${escapeHtml(b.title)}</div>
+              <div class="text-[11px] font-mono-num truncate mt-0.5" style="color:var(--text-muted);">${b.startTime}–${b.endTime}</div>
+            </div>`;
+        });
+      });
+      html += `</div>`;
+      canvas.innerHTML = html;
+    }
+    function openTimetableModal(id = null, defaultDay = 'Monday', defaultTime = '09:00') {
+      const del = document.getElementById('btn-tt-delete');
+      if (id) {
+        const b = App.timetable.find(x => x.id === id);
+        if (!b) return;
+        document.getElementById('tt-modal-title').textContent = 'Edit schedule block';
+        document.getElementById('modal-tt-id').value = b.id;
+        document.getElementById('modal-tt-title').value = b.title;
+        document.getElementById('modal-tt-day').value = b.day;
+        document.getElementById('modal-tt-type').value = b.type;
+        document.getElementById('modal-tt-start').value = b.startTime;
+        document.getElementById('modal-tt-end').value = b.endTime;
+        document.getElementById('modal-tt-color').value = b.color || TYPE_COLORS[b.type] || '#5b8fc7';
+        del.classList.remove('hidden');
+      } else {
+        document.getElementById('tt-modal-title').textContent = 'Add schedule block';
+        document.getElementById('modal-tt-id').value = '';
+        document.getElementById('modal-tt-title').value = '';
+        document.getElementById('modal-tt-day').value = defaultDay;
+        document.getElementById('modal-tt-type').value = 'Lecture';
+        document.getElementById('modal-tt-start').value = defaultTime;
+        document.getElementById('modal-tt-end').value = minutesToTimeStr(Math.min(23 * 60, timeToMinutes(defaultTime) + 60));
+        document.getElementById('modal-tt-color').value = TYPE_COLORS['Lecture'];
+        del.classList.add('hidden');
+      }
+      openModal('timetable-modal');
+      setTimeout(() => document.getElementById('modal-tt-title').focus(), 60);
+    }
+    function saveTimetableFromModal() {
+      const id = document.getElementById('modal-tt-id').value;
+      const title = document.getElementById('modal-tt-title').value.trim();
+      const day = document.getElementById('modal-tt-day').value;
+      const type = document.getElementById('modal-tt-type').value;
+      const startTime = document.getElementById('modal-tt-start').value;
+      const endTime = document.getElementById('modal-tt-end').value;
+      const color = TYPE_COLORS[type] || document.getElementById('modal-tt-color').value;
+
+      if (!title) { showToast('Title is required', 'error'); return; }
+      if (timeToMinutes(endTime) <= timeToMinutes(startTime)) { showToast('End time must be after start time', 'error'); return; }
+
+      if (id) {
+        const b = App.timetable.find(x => x.id === id);
+        if (b) Object.assign(b, { title, day, type, startTime, endTime, color });
+        showToast('Block updated', 'info');
+      } else {
+        App.timetable.push({ id: generateUUID(), title, day, type, startTime, endTime, color });
+        showToast('Block added', 'success');
+      }
+      saveTimetable();
+      closeModal('timetable-modal');
+      renderTimetableGrid();
+    }
+    function deleteTimetableFromModal() {
+      const id = document.getElementById('modal-tt-id').value;
+      if (!id || !confirm('Delete this schedule block?')) return;
+      App.timetable = App.timetable.filter(x => x.id !== id);
+      saveTimetable();
+      closeModal('timetable-modal');
+      renderTimetableGrid();
+      showToast('Block deleted', 'warning');
+    }
+
+    // ============================================================
+    // EXAM PREP
+    // ============================================================
+    function renderExamPrep() {
+      const container = document.getElementById('exam-cards-grid');
+      if (!container) return;
+      if (App.exams.length === 0) {
+        container.innerHTML = `<div class="col-span-full surface p-10 text-center text-[13px]" style="color: var(--text-muted);">No exams added yet. Click Add exam to start tracking a syllabus.</div>`;
+        return;
+      }
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      container.innerHTML = App.exams.map(exam => {
+        const eDate = new Date(exam.examDate + 'T00:00:00');
+        const days = Math.ceil((eDate - today) / 86400000);
+        const tagClass = days < 0 ? '' : (days <= 7 ? 'tag-neg' : (days <= 14 ? 'tag-warn' : 'tag-pos'));
+        const badgeText = days < 0 ? 'Passed' : (days === 0 ? 'Today' : `${days}d left`);
+        const topics = exam.topics || [];
+        const done = topics.filter(t => t.done).length;
+        const pct = topics.length > 0 ? Math.round((done / topics.length) * 100) : 0;
+
+        return `
+          <div class="surface p-5 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-medium truncate" style="color: var(--text-primary);">${escapeHtml(exam.subject)}</h3>
+                <div class="text-[12px] mt-0.5" style="color: var(--text-muted);">${formatDisplayDate(exam.examDate)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="tag font-mono-num ${tagClass}">${badgeText}</span>
+                <button onclick="deleteExam('${exam.id}')" class="btn btn-ghost btn-icon" style="width:28px;height:28px;" title="Delete exam" aria-label="Delete exam">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="my-4">
+              <div class="flex items-center justify-between text-[12px] mb-1.5">
+                <span style="color: var(--text-secondary);">Mastery</span>
+                <span class="font-mono-num" style="color: var(--text-primary);">${done}/${topics.length} &middot; ${pct}%</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
+            </div>
+
+            <div class="space-y-1 max-h-52 overflow-y-auto pr-1 flex-1">
+              ${topics.map(t => `
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-[6px] hover:bg-[var(--bg-raised)] transition-colors">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <button onclick="toggleExamTopic('${exam.id}','${t.id}')" class="check-box ${t.done ? 'checked' : ''}" style="width:16px;height:16px;min-width:16px;" aria-label="Toggle topic">
+                      ${t.done ? '<i data-lucide="check" class="w-2.5 h-2.5"></i>' : ''}
+                    </button>
+                    <span class="text-[13px] truncate ${t.done ? 'line-through' : ''}" style="color:${t.done ? 'var(--text-muted)' : 'var(--text-primary)'};">${escapeHtml(t.title)}</span>
+                  </div>
+                  <button onclick="removeExamTopic('${exam.id}','${t.id}')" class="btn btn-ghost btn-icon" style="width:24px;height:24px;" aria-label="Remove topic">
+                    <i data-lucide="x" class="w-3 h-3"></i>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex gap-2 mt-4 pt-3 border-t border-[var(--border)]">
+              <input id="input-topic-${exam.id}" type="text" placeholder="Add topic" class="field" style="height:32px;" onkeydown="if(event.key==='Enter') addExamTopic('${exam.id}')" />
+              <button onclick="addExamTopic('${exam.id}')" class="btn btn-secondary btn-sm">Add</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      refreshIcons();
+    }
+    function toggleExamTopic(examId, topicId) {
+      const exam = App.exams.find(e => e.id === examId);
+      const topic = exam && exam.topics.find(t => t.id === topicId);
+      if (!topic) return;
+      topic.done = !topic.done;
+      if (topic.done) { awardXP(15, topic.title); fireConfetti(false); SoundFx.play('task'); }
+      saveExams();
+      renderExamPrep();
+    }
+    function addExamTopic(examId) {
+      const input = document.getElementById(`input-topic-${examId}`);
+      const title = input && input.value.trim();
+      if (!title) return;
+      const exam = App.exams.find(e => e.id === examId);
+      if (!exam) return;
+      exam.topics = exam.topics || [];
+      exam.topics.push({ id: generateUUID(), title, done: false });
+      input.value = '';
+      saveExams();
+      renderExamPrep();
+    }
+    function removeExamTopic(examId, topicId) {
+      const exam = App.exams.find(e => e.id === examId);
+      if (!exam) return;
+      exam.topics = exam.topics.filter(t => t.id !== topicId);
+      saveExams();
+      renderExamPrep();
+    }
+    function openExamModal() {
+      document.getElementById('modal-exam-subject').value = '';
+      document.getElementById('modal-exam-date').value = getRelativeDateStr(14);
+      document.getElementById('modal-exam-topics').value = '';
+      openModal('exam-modal');
+      setTimeout(() => document.getElementById('modal-exam-subject').focus(), 60);
+    }
+    function saveExamFromModal() {
+      const subject = document.getElementById('modal-exam-subject').value.trim();
+      const examDate = document.getElementById('modal-exam-date').value;
+      const raw = document.getElementById('modal-exam-topics').value.trim();
+      if (!subject || !examDate) { showToast('Subject and date are required', 'error'); return; }
+      const topics = raw ? raw.split(/[,\n\r]+/).map(s => s.trim()).filter(Boolean).map(title => ({ id: generateUUID(), title, done: false })) : [];
+      App.exams.push({ id: generateUUID(), subject, examDate, topics });
+      saveExams();
+      closeModal('exam-modal');
+      renderExamPrep();
+      showToast('Exam added', 'success');
+    }
+    function deleteExam(id) {
+      if (!confirm('Delete this exam and its syllabus?')) return;
+      App.exams = App.exams.filter(e => e.id !== id);
+      saveExams();
+      renderExamPrep();
+      showToast('Exam removed', 'warning');
+    }
+
+    // ============================================================
+    // ANALYTICS
+    // ============================================================
+    function setAnalyticsTimeframe(tf, btn) {
+      App.analyticsTimeframe = tf;
+      document.querySelectorAll('.analytics-tf-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAnalytics();
+    }
+    function renderAnalytics() {
+      const total = App.tasks.length;
+      const done = App.tasks.filter(t => t.completed).length;
+      const rate = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('analytics-stat-completed').textContent = done;
+      document.getElementById('analytics-stat-xp').textContent = App.xp.toLocaleString();
+      document.getElementById('analytics-stat-best-streak').textContent = App.bestStreak;
+
+      const activeDays = Math.max(1, App.history.filter(h => h.completed > 0).length);
+      const sumComp = App.history.reduce((s, h) => s + h.completed, 0);
+      document.getElementById('analytics-stat-avg-tasks').textContent = (sumComp / activeDays).toFixed(1);
+
+      document.getElementById('analytics-rate-pct').textContent = `${rate}%`;
+      document.getElementById('ring-completed-label').textContent = `${done} done`;
+      document.getElementById('ring-pending-label').textContent = `${total - done} open`;
+      document.getElementById('analytics-rate-ring').style.strokeDashoffset = 452.39 * (1 - rate / 100);
+
+      let labels = [], tasksData = [], xpData = [];
+      if (App.analyticsTimeframe === 'daily') {
+        const last7 = App.history.slice(-7);
+        labels = last7.map(h => new Date(h.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }));
+        tasksData = last7.map(h => h.completed);
+        xpData = last7.map(h => h.xp);
+      } else if (App.analyticsTimeframe === 'weekly') {
+        const weeks = {};
+        App.history.forEach(h => {
+          const d = new Date(h.date + 'T00:00:00');
+          const sow = new Date(d); sow.setDate(d.getDate() - d.getDay());
+          const k = sow.toISOString().slice(0, 10);
+          if (!weeks[k]) weeks[k] = { label: `Wk ${formatDisplayDate(k).split(',')[0]}`, completed: 0, xp: 0 };
+          weeks[k].completed += h.completed;
+          weeks[k].xp += h.xp;
+        });
+        const w = Object.values(weeks).slice(-6);
+        labels = w.map(x => x.label); tasksData = w.map(x => x.completed); xpData = w.map(x => x.xp);
+      } else {
+        const months = {};
+        App.history.forEach(h => {
+          const d = new Date(h.date + 'T00:00:00');
+          const k = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+          if (!months[k]) months[k] = { label: k, completed: 0, xp: 0 };
+          months[k].completed += h.completed;
+          months[k].xp += h.xp;
+        });
+        const m = Object.values(months).slice(-6);
+        labels = m.map(x => x.label); tasksData = m.map(x => x.completed); xpData = m.map(x => x.xp);
+      }
+
+      const cs = getComputedStyle(document.documentElement);
+      const accent = cs.getPropertyValue('--accent').trim();
+      const gridCol = cs.getPropertyValue('--chart-grid').trim();
+      const tickCol = cs.getPropertyValue('--chart-tick').trim();
+      const barMuted = cs.getPropertyValue('--chart-bar-muted').trim();
+      const surfaceCol = cs.getPropertyValue('--bg-surface').trim();
+      const textPrimary = cs.getPropertyValue('--text-primary').trim();
+      const borderStrong = cs.getPropertyValue('--border-strong').trim();
+
+      if (App.charts.combo) App.charts.combo.destroy();
+      const canvas = document.getElementById('analyticsComboChart');
+      if (canvas && typeof Chart !== 'undefined') {
+        App.charts.combo = new Chart(canvas.getContext('2d'), {
+          data: {
+            labels,
+            datasets: [
+              {
+                type: 'bar',
+                label: 'Tasks completed',
+                data: tasksData,
+                backgroundColor: barMuted,
+                hoverBackgroundColor: accent,
+                borderRadius: 6,
+                barPercentage: 0.55,
+                yAxisID: 'y'
+              },
+              {
+                type: 'line',
+                label: 'XP earned',
+                data: xpData,
+                borderColor: accent,
+                backgroundColor: 'transparent',
+                tension: 0.32,
+                borderWidth: 2,
+                pointRadius: 3,
+                pointHoverRadius: 5,
+                pointBackgroundColor: surfaceCol,
+                pointBorderColor: accent,
+                pointBorderWidth: 2,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                align: 'end',
+                labels: { color: tickCol, boxWidth: 10, boxHeight: 10, font: { family: 'DM Sans', size: 12 } }
+              },
+              tooltip: {
+                backgroundColor: surfaceCol,
+                titleColor: textPrimary,
+                bodyColor: tickCol,
+                borderColor: borderStrong,
+                borderWidth: 1,
+                padding: 10,
+                titleFont: { family: 'DM Sans', weight: '500', size: 12 },
+                bodyFont: { family: 'JetBrains Mono', size: 11 }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickCol, font: { family: 'JetBrains Mono', size: 11 } } },
+              y: { position: 'left', beginAtZero: true, grid: { color: gridCol }, ticks: { color: tickCol, stepSize: 1, font: { family: 'JetBrains Mono', size: 11 } } },
+              y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, ticks: { color: tickCol, font: { family: 'JetBrains Mono', size: 11 } } }
+            }
+          }
+        });
+      }
+
+      const categories = ['Study', 'Assignment', 'Exam Prep', 'Personal'];
+      const tbody = document.getElementById('analytics-category-tbody');
+      tbody.innerHTML = categories.map(cat => {
+        const items = App.tasks.filter(t => t.category === cat);
+        const cDone = items.filter(t => t.completed).length;
+        const cTotal = items.length;
+        const cRate = cTotal > 0 ? Math.round((cDone / cTotal) * 100) : 0;
+        return `
+          <tr class="data-row">
+            <td class="py-3 px-5 text-[13px] font-medium" style="color: var(--text-primary);">${cat}</td>
+            <td class="py-3 px-4 font-mono-num text-[13px] text-right" style="color: var(--text-secondary);">${cTotal}</td>
+            <td class="py-3 px-4 font-mono-num text-[13px] text-right" style="color: var(--text-primary);">${cDone}</td>
+            <td class="py-3 px-4 font-mono-num text-[13px] text-right" style="color: var(--text-secondary);">${cRate}%</td>
+            <td class="py-3 px-5"><div class="prog-track"><div class="prog-fill" style="width:${cRate}%;"></div></div></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ============================================================
+    // POMODORO TIMER ENGINE
+    // ============================================================
+    function getPomoDuration(mode) {
+      if (mode === 'shortBreak') return (App.settings.pomoShort || 5) * 60;
+      if (mode === 'longBreak') return (App.settings.pomoLong || 15) * 60;
+      return (App.settings.pomoFocus || 25) * 60;
+    }
+    function getPomoLabel(mode) {
+      return { focus: 'Focus session', shortBreak: 'Short break', longBreak: 'Long break' }[mode] || 'Focus session';
+    }
+    function setPomodoroMode(mode) {
+      clearInterval(App.pomodoro.timerId);
+      App.pomodoro.isRunning = false;
+      App.pomodoro.mode = mode;
+      App.pomodoro.totalSeconds = getPomoDuration(mode);
+      App.pomodoro.secondsLeft = App.pomodoro.totalSeconds;
+      updatePomodoroDisplays();
+    }
+    function togglePomodoro() {
+      if (App.pomodoro.isRunning) {
+        clearInterval(App.pomodoro.timerId);
+        App.pomodoro.isRunning = false;
+        updatePomodoroDisplays();
+      } else {
+        App.pomodoro.isRunning = true;
+        App.pomodoro.timerId = setInterval(tickPomodoro, 1000);
+        updatePomodoroDisplays();
+        SoundFx.play('click');
+      }
+    }
+    function resetPomodoro() {
+      clearInterval(App.pomodoro.timerId);
+      App.pomodoro.isRunning = false;
+      App.pomodoro.secondsLeft = App.pomodoro.totalSeconds;
+      updatePomodoroDisplays();
+    }
+    function tickPomodoro() {
+      if (App.pomodoro.secondsLeft > 0) {
+        App.pomodoro.secondsLeft--;
+        updatePomodoroDisplays();
+      } else {
+        clearInterval(App.pomodoro.timerId);
+        App.pomodoro.isRunning = false;
+        SoundFx.play('timerEnd');
+        if (App.pomodoro.mode === 'focus') {
+          App.pomodoro.sessionCount++;
+          awardXP(30, 'Focus session complete');
+          checkStreakOnActivity();
+          fireConfetti(false);
+          if (App.pomodoro.sessionCount % 4 === 0) {
+            showToast('Four sessions done — starting long break', 'info');
+            setPomodoroMode('longBreak');
+          } else {
+            showToast('Focus complete — starting short break', 'success');
+            setPomodoroMode('shortBreak');
+          }
+        } else {
+          showToast('Break complete — ready for focus', 'info');
+          setPomodoroMode('focus');
+        }
+      }
+    }
+    function updatePomodoroDisplays() {
+      const mode = App.pomodoro.mode;
+      const m = Math.floor(App.pomodoro.secondsLeft / 60);
+      const s = App.pomodoro.secondsLeft % 60;
+      const timeStr = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const pct = 1 - (App.pomodoro.secondsLeft / Math.max(1, App.pomodoro.totalSeconds));
+      const stroke = mode === 'focus' ? 'var(--accent)' : 'var(--sem-pos)';
+
+      const dt = document.getElementById('dash-pomo-time');
+      if (dt) dt.textContent = timeStr;
+      const db = document.getElementById('dash-pomo-badge');
+      if (db) db.textContent = getPomoLabel(mode);
+      const ds = document.getElementById('dash-pomo-sublabel');
+      if (ds) ds.textContent = `Cycle ${(App.pomodoro.sessionCount % 4) + 1} of 4 · +30 XP`;
+      const dc = document.getElementById('dash-pomo-circle');
+      if (dc) { dc.style.strokeDashoffset = 439.82 * (1 - pct); dc.style.stroke = stroke; }
+      const orbit = document.getElementById('dash-pomo-orbit');
+      if (orbit) orbit.classList.toggle('running', App.pomodoro.isRunning);
+
+      const dText = document.getElementById('dash-pomo-play-text');
+      const dIcon = document.getElementById('dash-pomo-play-icon');
+      if (dText && dIcon) {
+        dText.textContent = App.pomodoro.isRunning ? 'Pause' : (App.pomodoro.secondsLeft === App.pomodoro.totalSeconds ? 'Start focus' : 'Resume');
+        dIcon.setAttribute('data-lucide', App.pomodoro.isRunning ? 'pause' : 'play');
+      }
+
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`cycle-dot-${i}`);
+        if (dot) dot.style.backgroundColor = i <= ((App.pomodoro.sessionCount % 4) + 1) ? 'var(--accent)' : 'var(--border-strong)';
+      }
+
+      document.querySelectorAll('.pomo-mode-btn').forEach(b => b.classList.remove('active'));
+      const map = { focus: 'btn-pomo-focus', shortBreak: 'btn-pomo-short', longBreak: 'btn-pomo-long' };
+      const act = document.getElementById(map[mode]);
+      if (act) act.classList.add('active');
+
+      const et = document.getElementById('exam-pomo-time');
+      if (et) et.textContent = timeStr;
+      const em = document.getElementById('exam-pomo-mode');
+      if (em) em.textContent = mode === 'focus' ? 'Focus' : 'Break';
+      const ec = document.getElementById('exam-pomo-circle');
+      if (ec) { ec.style.strokeDashoffset = 427.25 * (1 - pct); ec.style.stroke = stroke; }
+      const eText = document.getElementById('exam-pomo-play-text');
+      const eIcon = document.getElementById('exam-pomo-play-icon');
+      if (eText && eIcon) {
+        eText.textContent = App.pomodoro.isRunning ? 'Pause' : 'Start session';
+        eIcon.setAttribute('data-lucide', App.pomodoro.isRunning ? 'pause' : 'play');
+      }
+      refreshIcons();
+    }
+
+    // ============================================================
+    // MODALS & KEYBOARD SHORTCUTS
+    // ============================================================
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.remove('hidden'); refreshIcons(); }
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('hidden');
+    }
+    document.addEventListener('click', e => {
+      if (e.target.classList.contains('modal-overlay') && e.target.getAttribute('data-static') !== 'true') {
+        e.target.classList.add('hidden');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay').forEach(m => {
+          if (m.getAttribute('data-static') !== 'true') m.classList.add('hidden');
+        });
+      } else if (e.key.toLowerCase() === 'n' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        openTaskModal();
+      }
+    });
+
+    // ============================================================
+    // BOOTSTRAP
+    // ============================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const isNewUser = localStorage.getItem('studyapp_tasks') === null && localStorage.getItem('trackrly_onboarded') === null;
+      loadSettings();
+      if (isNewUser) {
+        // Start blank behind the setup modal until the user chooses fresh or sample data
+        App.xp = 0;
+        App.streak = 0;
+        App.bestStreak = 0;
+        App.lastActivityDate = '';
+        App.tasks = [];
+        App.timetable = [];
+        App.exams = [];
+        App.history = [];
+        const wn = document.getElementById('welcome-display-name');
+        if (wn) wn.value = '';
+        App.pomodoro.totalSeconds = getPomoDuration('focus');
+        App.pomodoro.secondsLeft = App.pomodoro.totalSeconds;
+        updateGamificationUI();
+        switchTab('dashboard');
+        updatePomodoroDisplays();
+        openModal('welcome-modal');
+        refreshIcons();
+      } else {
+        initLocalStorage();
+        resetDailyRecurringTasks();
+        App.pomodoro.totalSeconds = getPomoDuration('focus');
+        App.pomodoro.secondsLeft = App.pomodoro.totalSeconds;
+        updateGamificationUI();
+        switchTab('dashboard');
+        updatePomodoroDisplays();
+        refreshIcons();
+      }
+    });
+  </script>
+</body>
+</html>

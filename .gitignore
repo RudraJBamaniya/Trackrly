@@ -1,0 +1,11 @@
+# Local Windows shortcuts
+*.lnk
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor / logs
+.vscode/
+*.log
