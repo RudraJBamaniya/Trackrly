@@ -61,8 +61,8 @@
 
       --sem-pos: #52ba8c;
       --sem-pos-soft: rgba(82, 186, 140, 0.14);
-      --sem-neg: #e07272;
-      --sem-neg-soft: rgba(224, 114, 114, 0.14);
+      --sem-neg: #ef8b8b;
+      --sem-neg-soft: rgba(239, 139, 139, 0.16);
       --sem-warn: #e0a64b;
       --sem-warn-soft: rgba(224, 166, 75, 0.14);
       --sem-info: #70a0d6;
@@ -791,14 +791,436 @@
       .workspace { padding: 16px 16px 32px; }
     }
     .tab-view.hidden { display: none; }
-    .hidden { display: none !important; }
+    .hidden { display: none; }
+    .lp-nav-desktop { display: none; }
+    @media (min-width: 768px) {
+      .lp-nav-desktop { display: flex; align-items: center; gap: 4px; }
+    }
+
+    /* ============================================================
+       ENTERPRISE LANDING PAGE
+       ============================================================ */
+    #landing-view {
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 220ms var(--ease), color 220ms var(--ease);
+    }
+    .lp-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-page);
+      transition: background-color 220ms var(--ease), border-color 220ms var(--ease);
+    }
+    .lp-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    @media (max-width: 767px) {
+      .lp-container { padding: 0 16px; }
+    }
+    .lp-hero-grid {
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .lp-nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: var(--r-md);
+      transition: color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+    .lp-nav-link:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-raised);
+    }
+    .lp-preview-window {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+    .lp-preview-tab {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .lp-preview-tab:hover { color: var(--text-primary); background-color: var(--bg-raised); }
+    .lp-preview-tab.active {
+      color: var(--text-primary);
+      background-color: var(--bg-raised);
+      border-color: var(--border-strong);
+    }
+    .lp-preview-panel.hidden { display: none; }
+    .lp-module-card {
+      padding: 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    .lp-module-card:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-raised);
+    }
+    .lp-check {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      color: transparent;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease);
+    }
+    .lp-check:active { transform: scale(0.9); }
+    .lp-check.checked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
   </style>
 </head>
 <body>
   <div id="toast-container" aria-live="polite"></div>
   <div id="mobile-backdrop" onclick="closeMobileSidebar()"></div>
 
-  <div class="app-shell">
+  <!-- ==================== ENTERPRISE LANDING PAGE ==================== -->
+  <div id="landing-view" class="hidden">
+    <!-- Quiet Top Navigation -->
+    <header class="lp-header">
+      <div class="lp-container h-full flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0" style="text-decoration:none;">
+          <div class="w-7 h-7 rounded-[7px] flex items-center justify-center shrink-0" style="background-color: var(--accent); color: var(--accent-fg);">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 2.5H13V13.5L8 10.4L3 13.5V2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M6 6.2L7.4 7.6L10.2 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="text-[16px] font-semibold tracking-tight" style="color: var(--text-primary);">Trackrly</span>
+        </a>
+
+        <nav class="lp-nav-desktop" aria-label="Landing navigation">
+          <a href="#lp-preview" class="lp-nav-link">Workspace</a>
+          <a href="#lp-modules" class="lp-nav-link">Modules</a>
+          <a href="#lp-themes" class="lp-nav-link">Themes</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="cycleThemeQuick()" class="btn btn-ghost btn-icon" title="Switch theme" aria-label="Switch theme">
+            <i data-lucide="sun-moon" class="w-4 h-4" id="lp-theme-icon"></i>
+          </button>
+          <button onclick="enterWorkspace('resume')" class="btn btn-primary btn-sm">
+            <span>Open workspace</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Asymmetric Split Hero + Interactive Product Preview -->
+    <section id="top" class="lp-hero-grid border-b border-[var(--border)]">
+      <div class="lp-container py-14 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-5 view-enter stagger-1">
+            <div class="inline-flex items-center gap-2 mb-5 text-[12px] font-mono-num" style="color: var(--text-muted);">
+              <span class="dot" style="background-color: var(--accent);"></span>
+              <span>Local-first study workspace</span>
+            </div>
+            <h1 class="text-[36px] sm:text-[44px] font-medium leading-[1.08] tracking-[-0.025em]" style="color: var(--text-primary);">
+              One desk for tasks, schedules, and exams
+            </h1>
+            <p class="text-[15px] leading-relaxed mt-4 max-w-[44ch]" style="color: var(--text-secondary);">
+              Trackrly brings coursework, daily recurring habits, weekly timetables, syllabus checklists, and focus sessions into a single browser file backed by local storage.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 mt-7">
+              <button onclick="enterWorkspace('start')" class="btn btn-accent" style="height:42px;padding:0 20px;font-size:14px;">
+                <span>Start fresh</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button onclick="enterWorkspace('sample')" class="btn btn-secondary" style="height:42px;padding:0 18px;font-size:14px;">
+                <span>Explore sample workspace</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-7 pt-6 border-t border-[var(--border)] text-[12px]" style="color: var(--text-muted);">
+              <span class="font-mono-num">No account needed</span>
+              <span>&middot;</span>
+              <span class="font-mono-num">Offline ready</span>
+              <span>&middot;</span>
+              <span class="font-mono-num">JSON backup</span>
+            </div>
+          </div>
+
+          <!-- Right Interactive Product Preview -->
+          <div id="lp-preview" class="lg:col-span-7 view-enter stagger-2">
+            <div class="lp-preview-window">
+              <!-- Window Chrome -->
+              <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)]" style="background-color: var(--bg-sidebar);">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" onclick="switchLandingPreview('tasks', this)" class="lp-preview-tab active">
+                    <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                    <span>Tasks</span>
+                  </button>
+                  <button type="button" onclick="switchLandingPreview('timetable', this)" class="lp-preview-tab">
+                    <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                    <span>Timetable</span>
+                  </button>
+                  <button type="button" onclick="switchLandingPreview('exams', this)" class="lp-preview-tab">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                    <span>Exams</span>
+                  </button>
+                  <button type="button" onclick="switchLandingPreview('focus', this)" class="lp-preview-tab">
+                    <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                    <span>Focus</span>
+                  </button>
+                </div>
+                <span class="font-mono-num text-[11px]" style="color: var(--text-muted);" id="lp-preview-xp">1,240 XP</span>
+              </div>
+
+              <!-- Preview Body -->
+              <div class="p-5 min-h-[300px] flex flex-col justify-between">
+                <!-- Panel 1: Interactive Tasks -->
+                <div id="lp-panel-tasks" class="lp-preview-panel space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="text-[14px] font-medium" style="color: var(--text-primary);">Today's focus</div>
+                      <div class="text-[12px]" style="color: var(--text-muted);">Click a checkbox to preview XP progression</div>
+                    </div>
+                    <span class="tag font-mono-num" id="lp-task-count">1 of 4 done</span>
+                  </div>
+                  <div id="lp-demo-tasks" class="rounded-[10px] border border-[var(--border)] divide-y divide-[var(--border)] overflow-hidden"></div>
+                  <div class="pt-1">
+                    <div class="flex justify-between text-[11px] mb-1.5 font-mono-num" style="color: var(--text-muted);">
+                      <span>Level 4 progress</span>
+                      <span id="lp-xp-bar-label">25%</span>
+                    </div>
+                    <div class="prog-track"><div id="lp-xp-bar" class="prog-fill" style="width:25%;"></div></div>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Compact Timetable -->
+                <div id="lp-panel-timetable" class="lp-preview-panel hidden space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="text-[14px] font-medium" style="color: var(--text-primary);">Weekly block plan</div>
+                      <div class="text-[12px]" style="color: var(--text-muted);">30-minute intervals from 6:00 AM to 11:00 PM</div>
+                    </div>
+                    <span class="font-mono-num text-[11px]" style="color: var(--text-muted);">Mon–Fri</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 text-[11px]">
+                    <div class="space-y-2">
+                      <div class="font-mono-num text-center py-1 rounded-[4px]" style="background:var(--bg-raised);color:var(--text-secondary);">Mon</div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #5b8fc7;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Adv. Math</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">09:00</div>
+                      </div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #9376b8;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Algorithms</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">14:00</div>
+                      </div>
+                    </div>
+                    <div class="space-y-2">
+                      <div class="font-mono-num text-center py-1 rounded-[4px]" style="background:var(--bg-raised);color:var(--text-secondary);">Tue</div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #5b8fc7;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Physics</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">10:00</div>
+                      </div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #48a57e;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Revision</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">15:00</div>
+                      </div>
+                    </div>
+                    <div class="space-y-2">
+                      <div class="font-mono-num text-center py-1 rounded-[4px]" style="background:var(--accent-soft);color:var(--accent);">Wed</div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #5b8fc7;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Networks</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">09:00</div>
+                      </div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #7c7a74;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Break</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">13:00</div>
+                      </div>
+                    </div>
+                    <div class="space-y-2">
+                      <div class="font-mono-num text-center py-1 rounded-[4px]" style="background:var(--bg-raised);color:var(--text-secondary);">Thu</div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #9376b8;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Project</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">10:00</div>
+                      </div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #48a57e;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Calculus</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">16:00</div>
+                      </div>
+                    </div>
+                    <div class="space-y-2">
+                      <div class="font-mono-num text-center py-1 rounded-[4px]" style="background:var(--bg-raised);color:var(--text-secondary);">Fri</div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #5b8fc7;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Lab</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">09:00</div>
+                      </div>
+                      <div class="p-2 rounded-[6px] border border-[var(--border)]" style="border-left:3px solid #cf923e;background:var(--bg-page);">
+                        <div class="font-medium truncate" style="color:var(--text-primary);">Report</div>
+                        <div class="font-mono-num mt-0.5" style="color:var(--text-muted);">14:00</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Interactive Exam Mastery -->
+                <div id="lp-panel-exams" class="lp-preview-panel hidden space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="text-[14px] font-medium" style="color: var(--text-primary);">Physics - Electromagnetism</div>
+                      <div class="text-[12px]" style="color: var(--text-muted);">Interactive syllabus checklist</div>
+                    </div>
+                    <span class="tag tag-warn font-mono-num">8d left</span>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[12px] mb-1.5">
+                      <span style="color: var(--text-secondary);">Mastery</span>
+                      <span id="lp-exam-pct" class="font-mono-num" style="color: var(--text-primary);">3/5 &middot; 60%</span>
+                    </div>
+                    <div class="prog-track"><div id="lp-exam-bar" class="prog-fill" style="width:60%;"></div></div>
+                  </div>
+                  <div id="lp-demo-topics" class="space-y-1.5 pt-1"></div>
+                </div>
+
+                <!-- Panel 4: Interactive Focus Timer -->
+                <div id="lp-panel-focus" class="lp-preview-panel hidden flex flex-col items-center justify-center py-2">
+                  <div class="relative w-36 h-36 flex items-center justify-center">
+                    <svg class="w-full h-full" viewBox="0 0 160 160" aria-hidden="true">
+                      <circle id="lp-pomo-orbit" class="chronometer-orbit" cx="80" cy="80" r="72" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="2 9"></circle>
+                      <circle cx="80" cy="80" r="60" fill="none" stroke="var(--bg-raised)" stroke-width="6"></circle>
+                      <circle id="lp-pomo-ring" class="pomo-ring-progress" cx="80" cy="80" r="60" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="376.99" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 80 80)"></circle>
+                    </svg>
+                    <div class="absolute flex flex-col items-center">
+                      <span id="lp-pomo-clock" class="font-mono-num text-[28px] font-medium" style="color: var(--text-primary);">25:00</span>
+                      <span class="text-[11px]" style="color: var(--text-muted);">Focus</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 mt-4">
+                    <button type="button" onclick="toggleLandingTimer()" class="btn btn-accent btn-sm">
+                      <i data-lucide="play" class="w-3.5 h-3.5" id="lp-pomo-icon"></i>
+                      <span id="lp-pomo-label">Start preview</span>
+                    </button>
+                    <button type="button" onclick="resetLandingTimer()" class="btn btn-secondary btn-icon" aria-label="Reset preview timer">
+                      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Modules Section -->
+    <section id="lp-modules" class="py-16 border-b border-[var(--border)]">
+      <div class="lp-container">
+        <div class="max-w-xl mb-10">
+          <h2 class="text-[24px] sm:text-[28px] font-medium tracking-[-0.02em]" style="color: var(--text-primary);">Built for consistent study weeks</h2>
+          <p class="text-[14px] mt-2" style="color: var(--text-secondary);">Four focused modules that share one progression system and stay saved inside your browser.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="lp-module-card">
+            <div class="w-8 h-8 rounded-[8px] flex items-center justify-center mb-4" style="background-color: var(--bg-raised); border: 1px solid var(--border); color: var(--text-secondary);">
+              <i data-lucide="check-square" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-[16px] font-medium" style="color: var(--text-primary);">Tasks and daily habits</h3>
+            <p class="text-[13px] mt-1.5 leading-relaxed" style="color: var(--text-secondary);">Track assignments by category and priority, reward completion with XP, and enable Repeat daily so recurring habits reset each morning.</p>
+          </div>
+          <div class="lp-module-card">
+            <div class="w-8 h-8 rounded-[8px] flex items-center justify-center mb-4" style="background-color: var(--bg-raised); border: 1px solid var(--border); color: var(--text-secondary);">
+              <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-[16px] font-medium" style="color: var(--text-primary);">Interactive timetable</h3>
+            <p class="text-[13px] mt-1.5 leading-relaxed" style="color: var(--text-secondary);">Plan Monday through Sunday in 30-minute slots with distinct tags for lectures, deep work, revision, assignments, and breaks.</p>
+          </div>
+          <div class="lp-module-card">
+            <div class="w-8 h-8 rounded-[8px] flex items-center justify-center mb-4" style="background-color: var(--bg-raised); border: 1px solid var(--border); color: var(--text-secondary);">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-[16px] font-medium" style="color: var(--text-primary);">Exam syllabus hub</h3>
+            <p class="text-[13px] mt-1.5 leading-relaxed" style="color: var(--text-secondary);">Keep automatic days-left countdowns next to editable topic checklists with mastery bars and a synced Pomodoro sprint timer.</p>
+          </div>
+          <div class="lp-module-card">
+            <div class="w-8 h-8 rounded-[8px] flex items-center justify-center mb-4" style="background-color: var(--bg-raised); border: 1px solid var(--border); color: var(--text-secondary);">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-[16px] font-medium" style="color: var(--text-primary);">Progress analytics</h3>
+            <p class="text-[13px] mt-1.5 leading-relaxed" style="color: var(--text-secondary);">Inspect daily, weekly, and monthly completion velocity, XP trends, completion rate ring, and category breakdowns.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Theme & Accent Preview Strip -->
+    <section id="lp-themes" class="py-16 border-b border-[var(--border)]">
+      <div class="lp-container">
+        <div class="surface preview-stage p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="preview-sweep"></div>
+          <div class="relative z-10 max-w-lg">
+            <h2 class="text-[22px] font-medium tracking-[-0.015em]" style="color: var(--text-primary);">Tuned for long reading sessions</h2>
+            <p class="text-[13px] mt-1.5" style="color: var(--text-secondary);">Try the balanced Dusk dark palette or soft Linen light theme with any of the four single-hue accents. Your choice carries straight into the app.</p>
+          </div>
+          <div class="relative z-10 flex flex-wrap items-center gap-2.5">
+            <div class="seg-group">
+              <button type="button" onclick="setTheme('dark')" id="lp-btn-dark" class="seg-btn">Dusk</button>
+              <button type="button" onclick="setTheme('light')" id="lp-btn-light" class="seg-btn">Linen</button>
+            </div>
+            <div class="flex items-center gap-1.5 pl-1">
+              <button type="button" onclick="setAccent('copper')" class="btn btn-secondary btn-icon" title="Copper accent" aria-label="Copper accent"><span class="swatch-dot" style="background:#d98e3b;"></span></button>
+              <button type="button" onclick="setAccent('sage')" class="btn btn-secondary btn-icon" title="Sage accent" aria-label="Sage accent"><span class="swatch-dot" style="background:#52a67d;"></span></button>
+              <button type="button" onclick="setAccent('cobalt')" class="btn btn-secondary btn-icon" title="Cobalt accent" aria-label="Cobalt accent"><span class="swatch-dot" style="background:#5c92cc;"></span></button>
+              <button type="button" onclick="setAccent('terracotta')" class="btn btn-secondary btn-icon" title="Terracotta accent" aria-label="Terracotta accent"><span class="swatch-dot" style="background:#cf6e58;"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8">
+      <div class="lp-container flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px]" style="color: var(--text-muted);">
+        <div class="flex items-center gap-2">
+          <span class="font-medium" style="color: var(--text-primary);">Trackrly</span>
+          <span>&middot;</span>
+          <span>Local-first study workspace</span>
+        </div>
+        <button onclick="enterWorkspace('resume')" class="btn btn-ghost btn-sm">
+          <span>Open workspace</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="app-shell" class="app-shell">
     <!-- ==================== SIDEBAR ==================== -->
     <aside id="sidebar" class="h-screen flex flex-col shrink-0">
       <!-- Brand Header -->
@@ -854,6 +1276,10 @@
           <button onclick="cycleThemeQuick()" class="nav-item" id="quick-theme-btn">
             <i data-lucide="sun-moon" class="nav-icon" id="quick-theme-icon"></i>
             <span class="nav-label truncate" id="quick-theme-label">Light theme</span>
+          </button>
+          <button onclick="openLogoutWarning()" class="nav-item" id="sidebar-logout-btn">
+            <i data-lucide="log-out" class="nav-icon"></i>
+            <span class="nav-label truncate">Log out</span>
           </button>
         </div>
 
@@ -1456,6 +1882,10 @@
                       <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                       <span>Start fresh</span>
                     </button>
+                    <button onclick="openLogoutWarning()" class="btn btn-secondary btn-sm">
+                      <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                      <span>Log out</span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1682,6 +2112,46 @@
         </div>
 
         <p class="text-[11px]" style="color: var(--text-muted);">You can switch between a blank workspace and sample data anytime in Settings.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Logout Step 1: Warning Modal -->
+  <div id="logout-warning-modal" class="modal-overlay hidden">
+    <div class="modal-panel" style="max-width: 420px;">
+      <div class="flex items-start gap-3 mb-4">
+        <div class="w-9 h-9 rounded-[8px] flex items-center justify-center shrink-0" style="background-color: var(--sem-warn-soft); color: var(--sem-warn);">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h3 class="text-[15px] font-medium" style="color: var(--text-primary);">Warning: end current session</h3>
+          <p class="text-[13px] mt-1 leading-relaxed" style="color: var(--text-secondary);">Logging out pauses any running focus timer and returns you to the Trackrly landing page. Your local workspace data stays saved unless you choose to clear it on the next step.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-[var(--border)]">
+        <button type="button" onclick="closeModal('logout-warning-modal')" class="btn btn-secondary">Cancel</button>
+        <button type="button" onclick="proceedToLogoutConfirm()" class="btn btn-danger">Continue to log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Logout Step 2: Final Confirmation Pop-up -->
+  <div id="logout-confirm-modal" class="modal-overlay hidden">
+    <div class="modal-panel" style="max-width: 420px;">
+      <div class="flex items-center justify-between pb-3 border-b border-[var(--border)] mb-4">
+        <h3 class="text-[15px] font-medium" style="color: var(--text-primary);">Confirm log out</h3>
+        <button onclick="closeModal('logout-confirm-modal')" class="btn btn-ghost btn-icon" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-[13px] leading-relaxed" style="color: var(--text-secondary);">Are you sure you want to log out of Trackrly now?</p>
+      <label class="flex items-start gap-2.5 mt-4 p-3 rounded-[8px] cursor-pointer" style="background-color: var(--bg-raised); border: 1px solid var(--border);">
+        <input type="checkbox" id="logout-clear-data" class="mt-0.5 accent-[var(--sem-neg)]" />
+        <span class="text-[12px]" style="color: var(--text-secondary);">Also clear all local tasks, schedules, exams, XP, and streaks from this browser</span>
+      </label>
+      <div class="flex justify-end gap-2 pt-4 mt-4 border-t border-[var(--border)]">
+        <button type="button" onclick="backToLogoutWarning()" class="btn btn-secondary">Go back</button>
+        <button type="button" onclick="confirmLogout()" class="btn btn-danger">Log out now</button>
       </div>
     </div>
   </div>
@@ -1925,6 +2395,16 @@
       if (sInput) sInput.value = App.settings.pomoShort;
       if (lInput) lInput.value = App.settings.pomoLong;
       if (nInput && document.activeElement !== nInput) nInput.value = App.settings.displayName;
+
+      // Refresh landing page theme controls if present
+      const lpIcon = document.getElementById('lp-theme-icon');
+      if (lpIcon) lpIcon.setAttribute('data-lucide', resolved === 'dark' ? 'sun' : 'moon');
+      const lpDark = document.getElementById('lp-btn-dark');
+      const lpLight = document.getElementById('lp-btn-light');
+      if (lpDark && lpLight) {
+        lpDark.classList.toggle('active', resolved === 'dark');
+        lpLight.classList.toggle('active', resolved === 'light');
+      }
 
       // Refresh chart colors if analytics visible
       if (App.currentTab === 'analytics' && App.charts.combo) {
@@ -3304,46 +3784,268 @@
           if (m.getAttribute('data-static') !== 'true') m.classList.add('hidden');
         });
       } else if (e.key.toLowerCase() === 'n' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        e.preventDefault();
-        openTaskModal();
+        const appVisible = !document.getElementById('app-shell').classList.contains('hidden');
+        if (appVisible) {
+          e.preventDefault();
+          openTaskModal();
+        }
       }
     });
+
+    // ============================================================
+    // LANDING PAGE & LOGOUT FLOW
+    // ============================================================
+    const lpState = {
+      tasks: [
+        { title: 'Review Linear Algebra Chapter 5', meta: 'Study · High', xp: 50, done: false },
+        { title: 'Submit Physics Lab Report', meta: 'Assignment · High', xp: 50, done: false },
+        { title: 'Morning Run', meta: 'Personal · Daily', xp: 10, done: true },
+        { title: 'Practice Calculus Problems', meta: 'Exam Prep · Medium', xp: 25, done: false }
+      ],
+      topics: [
+        { title: "Coulomb's Law", done: true },
+        { title: 'Electric Fields', done: true },
+        { title: "Gauss's Law", done: true },
+        { title: 'Magnetic Fields', done: false },
+        { title: "Faraday's Law", done: false }
+      ],
+      timerSec: 25 * 60,
+      timerTotal: 25 * 60,
+      timerId: null,
+      running: false
+    };
+
+    function renderLandingPreview() {
+      const taskBox = document.getElementById('lp-demo-tasks');
+      if (taskBox) {
+        const doneCount = lpState.tasks.filter(t => t.done).length;
+        const earnedXp = lpState.tasks.filter(t => t.done).reduce((s, t) => s + t.xp, 0);
+        const totalXp = 1230 + earnedXp;
+        const pct = Math.min(100, Math.round((doneCount / lpState.tasks.length) * 100));
+        document.getElementById('lp-task-count').textContent = `${doneCount} of ${lpState.tasks.length} done`;
+        document.getElementById('lp-preview-xp').textContent = `${totalXp.toLocaleString()} XP`;
+        document.getElementById('lp-xp-bar-label').textContent = `${pct}%`;
+        document.getElementById('lp-xp-bar').style.width = `${pct}%`;
+
+        taskBox.innerHTML = lpState.tasks.map((t, i) => `
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 ${t.done ? 'opacity-60' : ''}" style="background-color: var(--bg-page);">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" onclick="toggleLandingTask(${i})" class="lp-check ${t.done ? 'checked' : ''}" aria-label="Toggle preview task">
+                ${t.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+              </button>
+              <div class="min-w-0">
+                <div class="text-[13px] truncate ${t.done ? 'line-through' : ''}" style="color:${t.done ? 'var(--text-muted)' : 'var(--text-primary)'};">${escapeHtml(t.title)}</div>
+                <div class="text-[11px]" style="color:var(--text-muted);">${escapeHtml(t.meta)}</div>
+              </div>
+            </div>
+            <span class="font-mono-num text-[11px] shrink-0" style="color:var(--text-muted);">+${t.xp} XP</span>
+          </div>
+        `).join('');
+      }
+
+      const topicBox = document.getElementById('lp-demo-topics');
+      if (topicBox) {
+        const tDone = lpState.topics.filter(t => t.done).length;
+        const tPct = Math.round((tDone / lpState.topics.length) * 100);
+        document.getElementById('lp-exam-pct').textContent = `${tDone}/${lpState.topics.length} · ${tPct}%`;
+        document.getElementById('lp-exam-bar').style.width = `${tPct}%`;
+        topicBox.innerHTML = lpState.topics.map((t, i) => `
+          <div class="flex items-center gap-2.5 px-3 py-2 rounded-[6px]" style="background-color: var(--bg-page); border: 1px solid var(--border);">
+            <button type="button" onclick="toggleLandingTopic(${i})" class="lp-check ${t.done ? 'checked' : ''}" aria-label="Toggle preview topic">
+              ${t.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+            </button>
+            <span class="text-[12px] ${t.done ? 'line-through' : ''}" style="color:${t.done ? 'var(--text-muted)' : 'var(--text-primary)'};">${escapeHtml(t.title)}</span>
+          </div>
+        `).join('');
+      }
+
+      const resolved = getResolvedTheme();
+      const lpIcon = document.getElementById('lp-theme-icon');
+      if (lpIcon) lpIcon.setAttribute('data-lucide', resolved === 'dark' ? 'sun' : 'moon');
+      const bd = document.getElementById('lp-btn-dark');
+      const bl = document.getElementById('lp-btn-light');
+      if (bd && bl) {
+        bd.classList.toggle('active', resolved === 'dark');
+        bl.classList.toggle('active', resolved === 'light');
+      }
+      refreshIcons();
+    }
+
+    function toggleLandingTask(idx) {
+      lpState.tasks[idx].done = !lpState.tasks[idx].done;
+      SoundFx.play(lpState.tasks[idx].done ? 'task' : 'click');
+      renderLandingPreview();
+    }
+    function toggleLandingTopic(idx) {
+      lpState.topics[idx].done = !lpState.topics[idx].done;
+      SoundFx.play('click');
+      renderLandingPreview();
+    }
+    function switchLandingPreview(panel, btn) {
+      document.querySelectorAll('.lp-preview-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.lp-preview-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`lp-panel-${panel}`);
+      if (target) target.classList.remove('hidden');
+      SoundFx.play('click');
+      refreshIcons();
+    }
+    function updateLandingTimerUI() {
+      const m = Math.floor(lpState.timerSec / 60);
+      const s = lpState.timerSec % 60;
+      const clock = document.getElementById('lp-pomo-clock');
+      const ring = document.getElementById('lp-pomo-ring');
+      const orbit = document.getElementById('lp-pomo-orbit');
+      const label = document.getElementById('lp-pomo-label');
+      const icon = document.getElementById('lp-pomo-icon');
+      if (clock) clock.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (ring) ring.style.strokeDashoffset = 376.99 * (lpState.timerSec / lpState.timerTotal);
+      if (orbit) orbit.classList.toggle('running', lpState.running);
+      if (label) label.textContent = lpState.running ? 'Pause' : 'Start preview';
+      if (icon) icon.setAttribute('data-lucide', lpState.running ? 'pause' : 'play');
+      refreshIcons();
+    }
+    function toggleLandingTimer() {
+      if (lpState.running) {
+        clearInterval(lpState.timerId);
+        lpState.running = false;
+      } else {
+        lpState.running = true;
+        lpState.timerId = setInterval(() => {
+          if (lpState.timerSec > 0) lpState.timerSec--;
+          else { clearInterval(lpState.timerId); lpState.running = false; lpState.timerSec = lpState.timerTotal; }
+          updateLandingTimerUI();
+        }, 1000);
+      }
+      updateLandingTimerUI();
+    }
+    function resetLandingTimer() {
+      clearInterval(lpState.timerId);
+      lpState.running = false;
+      lpState.timerSec = lpState.timerTotal;
+      updateLandingTimerUI();
+    }
+
+    function showLandingView() {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('landing-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      renderLandingPreview();
+      updateLandingTimerUI();
+      refreshIcons();
+    }
+    function showAppView() {
+      clearInterval(lpState.timerId);
+      lpState.running = false;
+      document.getElementById('landing-view').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      refreshIcons();
+    }
+    function enterWorkspace(mode) {
+      localStorage.setItem('trackrly_logged_in', 'true');
+      if (mode === 'sample') {
+        ['studyapp_xp', 'studyapp_streak', 'studyapp_best_streak', 'studyapp_last_activity_date', 'studyapp_tasks', 'studyapp_timetable', 'studyapp_exams', 'studyapp_history', 'studyapp_recurring_reset_date'].forEach(k => localStorage.removeItem(k));
+        localStorage.setItem('trackrly_onboarded', 'true');
+        initLocalStorage();
+        showAppView();
+        updateGamificationUI();
+        switchTab('dashboard');
+        updatePomodoroDisplays();
+        showToast('Sample workspace loaded', 'info');
+      } else if (mode === 'start') {
+        const hasExisting = localStorage.getItem('studyapp_tasks') !== null && localStorage.getItem('trackrly_onboarded') !== null;
+        if (!hasExisting) {
+          initEmptyWorkspace();
+          showAppView();
+          updateGamificationUI();
+          switchTab('dashboard');
+          updatePomodoroDisplays();
+          openModal('welcome-modal');
+        } else {
+          initEmptyWorkspace();
+          showAppView();
+          updateGamificationUI();
+          switchTab('dashboard');
+          updatePomodoroDisplays();
+          showToast('Started fresh workspace', 'success');
+        }
+      } else {
+        // resume
+        const hasExisting = localStorage.getItem('studyapp_tasks') !== null;
+        if (hasExisting) {
+          initLocalStorage();
+          resetDailyRecurringTasks();
+        } else {
+          initEmptyWorkspace();
+        }
+        showAppView();
+        updateGamificationUI();
+        switchTab('dashboard');
+        updatePomodoroDisplays();
+      }
+      refreshIcons();
+    }
+
+    // Two-step Logout: Warning -> Confirmation Pop-up
+    function openLogoutWarning() {
+      closeMobileSidebar();
+      openModal('logout-warning-modal');
+    }
+    function proceedToLogoutConfirm() {
+      closeModal('logout-warning-modal');
+      const cb = document.getElementById('logout-clear-data');
+      if (cb) cb.checked = false;
+      openModal('logout-confirm-modal');
+    }
+    function backToLogoutWarning() {
+      closeModal('logout-confirm-modal');
+      openModal('logout-warning-modal');
+    }
+    function confirmLogout() {
+      const clearData = document.getElementById('logout-clear-data')?.checked === true;
+      closeModal('logout-confirm-modal');
+      if (App.pomodoro.isRunning) {
+        clearInterval(App.pomodoro.timerId);
+        App.pomodoro.isRunning = false;
+        updatePomodoroDisplays();
+      }
+      if (clearData) {
+        ['studyapp_xp', 'studyapp_streak', 'studyapp_best_streak', 'studyapp_last_activity_date', 'studyapp_tasks', 'studyapp_timetable', 'studyapp_exams', 'studyapp_history', 'studyapp_recurring_reset_date', 'trackrly_onboarded'].forEach(k => localStorage.removeItem(k));
+        App.xp = 0; App.streak = 0; App.bestStreak = 0;
+        App.tasks = []; App.timetable = []; App.exams = []; App.history = [];
+      }
+      localStorage.setItem('trackrly_logged_in', 'false');
+      showLandingView();
+      showToast(clearData ? 'Logged out and local data cleared' : 'Logged out of Trackrly', 'info');
+    }
 
     // ============================================================
     // BOOTSTRAP
     // ============================================================
     window.addEventListener('DOMContentLoaded', () => {
-      const isNewUser = localStorage.getItem('studyapp_tasks') === null && localStorage.getItem('trackrly_onboarded') === null;
       loadSettings();
-      if (isNewUser) {
-        // Start blank behind the setup modal until the user chooses fresh or sample data
-        App.xp = 0;
-        App.streak = 0;
-        App.bestStreak = 0;
-        App.lastActivityDate = '';
-        App.tasks = [];
-        App.timetable = [];
-        App.exams = [];
-        App.history = [];
-        const wn = document.getElementById('welcome-display-name');
-        if (wn) wn.value = '';
-        App.pomodoro.totalSeconds = getPomoDuration('focus');
-        App.pomodoro.secondsLeft = App.pomodoro.totalSeconds;
-        updateGamificationUI();
-        switchTab('dashboard');
-        updatePomodoroDisplays();
-        openModal('welcome-modal');
-        refreshIcons();
-      } else {
+      const loggedIn = localStorage.getItem('trackrly_logged_in') === 'true';
+
+      if (localStorage.getItem('studyapp_tasks') !== null) {
         initLocalStorage();
         resetDailyRecurringTasks();
-        App.pomodoro.totalSeconds = getPomoDuration('focus');
-        App.pomodoro.secondsLeft = App.pomodoro.totalSeconds;
-        updateGamificationUI();
-        switchTab('dashboard');
-        updatePomodoroDisplays();
-        refreshIcons();
+      } else {
+        App.xp = 0; App.streak = 0; App.bestStreak = 0; App.lastActivityDate = '';
+        App.tasks = []; App.timetable = []; App.exams = []; App.history = [];
       }
+
+      App.pomodoro.totalSeconds = getPomoDuration('focus');
+      App.pomodoro.secondsLeft = App.pomodoro.totalSeconds;
+      updateGamificationUI();
+      updatePomodoroDisplays();
+
+      if (loggedIn) {
+        showAppView();
+        switchTab('dashboard');
+      } else {
+        showLandingView();
+      }
+      refreshIcons();
     });
   </script>
 </body>
